@@ -49,7 +49,7 @@ public class SyncModelInfo implements CustomPacketPayload {
 
     public static void encode(SyncModelInfo message, FriendlyByteBuf buf) {
         buf.writeVarInt(message.entityId);
-        buf.writeNbt(message.capability.serializeNBT());
+        buf.writeNbt(message.capability.serializeNBT(((RegistryFriendlyByteBuf) buf).registryAccess()));
     }
 
     public static SyncModelInfo decode(FriendlyByteBuf buf) {
@@ -57,7 +57,7 @@ public class SyncModelInfo implements CustomPacketPayload {
         CompoundTag compoundTag = buf.readNbt();
         ModelInfoCapability cap = new ModelInfoCapability();
         if (compoundTag != null) {
-            cap.deserializeNBT(compoundTag);
+            cap.deserializeNBT(((RegistryFriendlyByteBuf) buf).registryAccess(), compoundTag);
         }
         return new SyncModelInfo(entityId, cap);
     }
