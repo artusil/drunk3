@@ -8,7 +8,7 @@ import javax.annotation.Nullable;
 public final class ModelIdUtil {
     public static ResourceLocation getSubModelId(ResourceLocation id, String subName) {
         String newPath = id.getPath() + "/" + subName;
-        return new ResourceLocation(id.getNamespace(), newPath);
+        return ResourceLocation.fromNamespaceAndPath(id.getNamespace(), newPath);
     }
 
     public static ResourceLocation getMainId(ResourceLocation id) {
@@ -21,7 +21,7 @@ public final class ModelIdUtil {
 
     public static ResourceLocation getModelIdFromMainId(ResourceLocation mainId) {
         String newPath = mainId.getPath().substring(0, mainId.getPath().length() - 5);
-        return new ResourceLocation(mainId.getNamespace(), newPath);
+        return ResourceLocation.fromNamespaceAndPath(mainId.getNamespace(), newPath);
     }
 
     @Nullable

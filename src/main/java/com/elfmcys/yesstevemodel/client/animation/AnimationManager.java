@@ -1,6 +1,6 @@
 package com.elfmcys.yesstevemodel.client.animation;
 
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.client.animation.condition.*;
 import com.elfmcys.yesstevemodel.client.entity.CustomPlayerEntity;
 import com.elfmcys.yesstevemodel.geckolib3.core.IAnimatable;
@@ -80,7 +80,7 @@ public final class AnimationManager {
             return PlayState.STOP;
         }
 
-        return player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).map(cap -> {
+        return YsmCaps.modelInfo(player).map(cap -> {
             if (cap.isPlayAnimation()) {
                 return playAnimation(event, cap.getAnimation());
             }

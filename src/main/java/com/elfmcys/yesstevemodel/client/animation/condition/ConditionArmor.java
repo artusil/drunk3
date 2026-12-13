@@ -3,13 +3,13 @@ package com.elfmcys.yesstevemodel.client.animation.condition;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.tags.ITagManager;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -36,7 +36,7 @@ public class ConditionArmor {
             if (!ResourceLocation.isValidResourceLocation(id)) {
                 return;
             }
-            ResourceLocation res = new ResourceLocation(id);
+            ResourceLocation res = ResourceLocation.parse(id);
             if (idTest.containsKey(type)) {
                 idTest.get(type).add(res);
             } else {
@@ -55,11 +55,7 @@ public class ConditionArmor {
             if (!ResourceLocation.isValidResourceLocation(id)) {
                 return;
             }
-            ITagManager<Item> tags = ForgeRegistries.ITEMS.tags();
-            if (tags == null) {
-                return;
-            }
-            TagKey<Item> tagKey = tags.createTagKey(new ResourceLocation(id));
+            TagKey<Item> tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(id));
             if (tagTest.containsKey(type)) {
                 tagTest.get(type).add(tagKey);
             } else {
@@ -89,7 +85,7 @@ public class ConditionArmor {
         }
         List<ResourceLocation> idListTest = idTest.get(slot);
         ItemStack item = player.getItemBySlot(slot);
-        ResourceLocation registryName = ForgeRegistries.ITEMS.getKey(item.getItem());
+        ResourceLocation registryName = BuiltInRegistries.ITEM.getKey(item.getItem());
         if (registryName == null) {
             return EMPTY;
         }
@@ -108,10 +104,6 @@ public class ConditionArmor {
         }
         List<TagKey<Item>> tagListTest = tagTest.get(slot);
         ItemStack item = player.getItemBySlot(slot);
-        ITagManager<Item> tags = ForgeRegistries.ITEMS.tags();
-        if (tags == null) {
-            return EMPTY;
-        }
         return tagListTest.stream().filter(item::is).findFirst().map(itemTagKey -> slot.getName() + "#" + itemTagKey.location()).orElse(EMPTY);
     }
 

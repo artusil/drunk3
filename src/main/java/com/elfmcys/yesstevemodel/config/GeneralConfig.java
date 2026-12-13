@@ -1,24 +1,24 @@
 package com.elfmcys.yesstevemodel.config;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class GeneralConfig {
-    public static ForgeConfigSpec.BooleanValue DISCLAIMER_SHOW;
-    public static ForgeConfigSpec.BooleanValue PRINT_ANIMATION_ROULETTE_MSG;
-    public static ForgeConfigSpec.BooleanValue DISABLE_SELF_MODEL;
-    public static ForgeConfigSpec.BooleanValue DISABLE_OTHER_MODEL;
-    public static ForgeConfigSpec.BooleanValue DISABLE_SELF_HANDS;
-    public static ForgeConfigSpec.ConfigValue<String> DEFAULT_MODEL_ID;
-    public static ForgeConfigSpec.ConfigValue<String> DEFAULT_MODEL_TEXTURE;
+    public static ModConfigSpec.BooleanValue DISCLAIMER_SHOW;
+    public static ModConfigSpec.BooleanValue PRINT_ANIMATION_ROULETTE_MSG;
+    public static ModConfigSpec.BooleanValue DISABLE_SELF_MODEL;
+    public static ModConfigSpec.BooleanValue DISABLE_OTHER_MODEL;
+    public static ModConfigSpec.BooleanValue DISABLE_SELF_HANDS;
+    public static ModConfigSpec.ConfigValue<String> DEFAULT_MODEL_ID;
+    public static ModConfigSpec.ConfigValue<String> DEFAULT_MODEL_TEXTURE;
 
-    public static ForgeConfigSpec init() {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+    public static ModConfigSpec init() {
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         init(builder);
         ExtraPlayerScreenConfig.init(builder);
         return builder.build();
     }
 
-    public static void init(ForgeConfigSpec.Builder builder) {
+    public static void init(ModConfigSpec.Builder builder) {
         builder.push("general");
 
         builder.comment("Whether to display disclaimer GUI");

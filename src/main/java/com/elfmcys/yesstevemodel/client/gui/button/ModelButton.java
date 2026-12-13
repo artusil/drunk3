@@ -1,8 +1,8 @@
 package com.elfmcys.yesstevemodel.client.gui.button;
 
+import net.neoforged.neoforge.network.PacketDistributor;
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.YesSteveModel;
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
-import com.elfmcys.yesstevemodel.capability.StarModelsCapabilityProvider;
 import com.elfmcys.yesstevemodel.network.NetworkHandler;
 import com.elfmcys.yesstevemodel.network.message.SetModelAndTexture;
 import com.elfmcys.yesstevemodel.util.Keep;
@@ -23,7 +23,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import java.util.List;
 
 public class ModelButton extends Button {
-    private final static ResourceLocation ICON = new ResourceLocation(YesSteveModel.MOD_ID, "texture/icon.png");
+    private final static ResourceLocation ICON = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "texture/icon.png");
     private final Pair<ResourceLocation, List<ResourceLocation>> modelInfo;
     private final boolean needAuth;
     private final int color;
@@ -46,10 +46,10 @@ public class ModelButton extends Button {
         }
         LocalPlayer player = Minecraft.getInstance().player;
         if (player != null) {
-            player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(cap ->
+            YsmCaps.modelInfo(player).ifPresent(cap ->
                     cap.setModelAndTexture(modelInfo.getLeft(), modelInfo.getRight().get(0)));
         }
-        NetworkHandler.CHANNEL.sendToServer(new SetModelAndTexture(modelInfo.getLeft(), modelInfo.getRight().get(0)));
+        PacketDistributor.sendToServer(new SetModelAndTexture(modelInfo.getLeft(), modelInfo.getRight().get(0)));
     }
 
     @Override
@@ -85,7 +85,7 @@ public class ModelButton extends Button {
         }
 
         if (minecraft.player != null) {
-            minecraft.player.getCapability(StarModelsCapabilityProvider.STAR_MODELS_CAP).ifPresent(cap -> {
+            YsmCaps.starModels(minecraft.player).ifPresent(cap -> {
                 if (cap.containModel(modelInfo.getLeft())) {
                     graphics.blit(ICON, this.getX() + this.width - 14, this.getY(), 16, 16, 16, 0, 16, 16, 256, 256);
                 }

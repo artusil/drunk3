@@ -1,9 +1,7 @@
 package com.elfmcys.yesstevemodel.client.gui;
 
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.YesSteveModel;
-import com.elfmcys.yesstevemodel.capability.AuthModelsCapabilityProvider;
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
-import com.elfmcys.yesstevemodel.capability.StarModelsCapabilityProvider;
 import com.elfmcys.yesstevemodel.client.ClientModelManager;
 import com.elfmcys.yesstevemodel.client.gui.button.*;
 import com.elfmcys.yesstevemodel.util.Keep;
@@ -27,7 +25,7 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.List;
@@ -57,7 +55,7 @@ public class PlayerModelScreen extends Screen {
         }
         if (this.category == Category.AUTH) {
             if (minecraft != null && minecraft.player != null) {
-                minecraft.player.getCapability(AuthModelsCapabilityProvider.AUTH_MODELS_CAP).ifPresent(cap -> {
+                YsmCaps.authModels(minecraft.player).ifPresent(cap -> {
                     for (ResourceLocation modelId : ClientModelManager.MODELS.keySet()) {
                         if (cap.containModel(modelId) || !ClientModelManager.AUTH_MODELS.contains(modelId.getPath())) {
                             this.models.put(modelId, ClientModelManager.MODELS.get(modelId));
@@ -68,7 +66,7 @@ public class PlayerModelScreen extends Screen {
         }
         if (this.category == Category.STAR) {
             if (minecraft != null && minecraft.player != null) {
-                minecraft.player.getCapability(StarModelsCapabilityProvider.STAR_MODELS_CAP).ifPresent(cap -> {
+                YsmCaps.starModels(minecraft.player).ifPresent(cap -> {
                     for (ResourceLocation modelId : ClientModelManager.MODELS.keySet()) {
                         if (cap.containModel(modelId)) {
                             this.models.put(modelId, ClientModelManager.MODELS.get(modelId));
@@ -113,7 +111,7 @@ public class PlayerModelScreen extends Screen {
         addRenderableWidget(new FlatIconButton(x + 28, y + 5, 79, 20, 32, 16, (b) -> {
             if (Minecraft.getInstance().player != null) {
                 LocalPlayer player = Minecraft.getInstance().player;
-                player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(cap -> {
+                YsmCaps.modelInfo(player).ifPresent(cap -> {
                     List<ResourceLocation> textures = ClientModelManager.MODELS.get(cap.getModelId());
                     if (textures != null) {
                         Minecraft.getInstance().setScreen(new PlayerTextureScreen(this, cap.getModelId(), textures));
@@ -181,7 +179,7 @@ public class PlayerModelScreen extends Screen {
             int xStart = x + 143 + 55 * (i % 5);
             int yStart = y + 28 + 93 * (i / 5);
             if (minecraft != null && minecraft.player != null) {
-                minecraft.player.getCapability(AuthModelsCapabilityProvider.AUTH_MODELS_CAP).ifPresent(cap -> {
+                YsmCaps.authModels(minecraft.player).ifPresent(cap -> {
                     if (ClientModelManager.AUTH_MODELS.contains(id.getPath()) && !cap.containModel(id)) {
                         addRenderableWidget(new ModelButton(xStart, yStart, true, Pair.of(id, models.get(id)), ClientModelManager.EXTRA_INFO.get(ModelIdUtil.getMainId(id))));
                     } else {
@@ -215,7 +213,7 @@ public class PlayerModelScreen extends Screen {
             InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 67, y + 190, 70, x + 67 - mouseX, y + 180 - 95 - mouseY, player);
             RenderSystem.disableScissor();
 
-            player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(cap -> {
+            YsmCaps.modelInfo(player).ifPresent(cap -> {
                 String modelName = cap.getModelId().getPath();
                 List<FormattedCharSequence> modelNameSplit = font.split(FormattedText.of(modelName), 125);
                 int lineY = y + 205;

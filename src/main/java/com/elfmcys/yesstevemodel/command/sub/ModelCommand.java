@@ -1,8 +1,7 @@
 package com.elfmcys.yesstevemodel.command.sub;
 
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.YesSteveModel;
-import com.elfmcys.yesstevemodel.capability.AuthModelsCapabilityProvider;
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
 import com.elfmcys.yesstevemodel.command.argument.ModelsArgument;
 import com.elfmcys.yesstevemodel.command.argument.TexturesArgument;
 import com.elfmcys.yesstevemodel.model.ServerModelManager;
@@ -23,9 +22,8 @@ import net.minecraft.commands.arguments.selector.EntitySelector;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.filefilter.DirectoryFileFilter;
 import org.apache.commons.io.filefilter.FileFileFilter;
@@ -91,11 +89,11 @@ public class ModelCommand {
             return Command.SINGLE_SUCCESS;
         }
 
-        ResourceLocation modelId = new ResourceLocation(YesSteveModel.MOD_ID, modelName);
+        ResourceLocation modelId = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, modelName);
         ResourceLocation textureId = ModelIdUtil.getSubModelId(modelId, textureName);
 
         if (ignoreAuth) {
-            targets.forEach(player -> player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(cap -> {
+            targets.forEach(player -> YsmCaps.modelInfo(player).ifPresent(cap -> {
                 cap.setModelAndTexture(modelId, textureId);
                 context.getSource().sendSuccess(() -> Component.translatable("message.yes_steve_model.model.set.success",
                         modelName, player.getScoreboardName()), true);
@@ -103,8 +101,8 @@ public class ModelCommand {
             return Command.SINGLE_SUCCESS;
         }
 
-        targets.forEach(player -> player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(cap ->
-                player.getCapability(AuthModelsCapabilityProvider.AUTH_MODELS_CAP).ifPresent(authCap -> {
+        targets.forEach(player -> YsmCaps.modelInfo(player).ifPresent(cap ->
+                YsmCaps.authModels(player).ifPresent(authCap -> {
                     if (!ServerModelManager.AUTH_MODELS.contains(modelName) || authCap.containModel(modelId)) {
                         cap.setModelAndTexture(modelId, textureId);
                         context.getSource().sendSuccess(() -> Component.translatable("message.yes_steve_model.model.set.success",
@@ -128,15 +126,17 @@ public class ModelCommand {
         checkModelFiles(context, CUSTOM);
         checkModelFiles(context, AUTH);
         ServerModelManager.reloadPacks();
-        DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> ServerModelManager::sendRequestSyncModelMessage);
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            ServerModelManager.sendRequestSyncModelMessage();
+        }
         if (FMLEnvironment.dist == Dist.DEDICATED_SERVER) {
             ServerModelManager.sendRequestSyncModelMessage(context.getSource().getServer().getPlayerList());
         }
-        context.getSource().getLevel().players().forEach(player -> player.getCapability(AuthModelsCapabilityProvider.AUTH_MODELS_CAP).ifPresent(ownModelsCap -> {
-            player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(modelIdCap -> {
+        context.getSource().getLevel().players().forEach(player -> YsmCaps.authModels(player).ifPresent(ownModelsCap -> {
+            YsmCaps.modelInfo(player).ifPresent(modelIdCap -> {
                 if (ServerModelManager.AUTH_MODELS.contains(modelIdCap.getModelId().getPath()) && !ownModelsCap.containModel(modelIdCap.getModelId())) {
-                    ResourceLocation defaultModelId = new ResourceLocation(YesSteveModel.MOD_ID, "default");
-                    ResourceLocation defaultTextureId = new ResourceLocation(YesSteveModel.MOD_ID, "default/default.png");
+                    ResourceLocation defaultModelId = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "default");
+                    ResourceLocation defaultTextureId = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "default/default.png");
                     modelIdCap.setModelAndTexture(defaultModelId, defaultTextureId);
                 }
             });

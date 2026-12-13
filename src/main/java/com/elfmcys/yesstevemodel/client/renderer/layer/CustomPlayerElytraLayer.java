@@ -26,7 +26,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public class CustomPlayerElytraLayer<T extends LivingEntity & IAnimatable> extends GeoLayerRenderer<T> {
-    private static final ResourceLocation WINGS_LOCATION = new ResourceLocation("textures/entity/elytra.png");
+    private static final ResourceLocation WINGS_LOCATION = ResourceLocation.parse("textures/entity/elytra.png");
     private final ElytraModel<T> elytraModel;
 
     public CustomPlayerElytraLayer(IGeoRenderer<T> entityRendererIn, EntityModelSet modelSet) {

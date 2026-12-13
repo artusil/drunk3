@@ -4,15 +4,39 @@ import com.elfmcys.yesstevemodel.client.gui.ModelManageScreen;
 import com.elfmcys.yesstevemodel.model.format.Type;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.network.NetworkEvent;
-import org.apache.commons.compress.utils.Lists;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import com.google.common.collect.Lists;
 
 import java.util.List;
-import java.util.function.Supplier;
+import com.elfmcys.yesstevemodel.YesSteveModel;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
-public class RequestServerModelInfo {
+public class RequestServerModelInfo implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<RequestServerModelInfo> TYPE = new CustomPacketPayload.Type<>(
+            ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "request_server_model_info"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, RequestServerModelInfo> CODEC = new StreamCodec<>() {
+        @Override
+        public void encode(RegistryFriendlyByteBuf buffer, RequestServerModelInfo message) {
+            RequestServerModelInfo.encode(buffer, message);
+        }
+
+        @Override
+        public RequestServerModelInfo decode(RegistryFriendlyByteBuf buffer) {
+            return RequestServerModelInfo.decode(buffer);
+        }
+    };
+
+    @Override
+    public CustomPacketPayload.Type<RequestServerModelInfo> type() {
+        return TYPE;
+    }
+
     private final List<Info> customModels;
     private final List<Info> authModels;
 
@@ -46,12 +70,8 @@ public class RequestServerModelInfo {
         return new RequestServerModelInfo(outCustomModels, outAuthModels);
     }
 
-    public static void handle(RequestServerModelInfo message, Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        if (context.getDirection().getReceptionSide().isClient()) {
+    public static void handle(RequestServerModelInfo message, IPayloadContext context) {
             context.enqueueWork(() -> openGui(message));
-        }
-        context.setPacketHandled(true);
     }
 
     @OnlyIn(Dist.CLIENT)

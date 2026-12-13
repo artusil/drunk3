@@ -1,6 +1,6 @@
 package com.elfmcys.yesstevemodel.client.gui;
 
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.client.ClientModelManager;
 import com.elfmcys.yesstevemodel.client.gui.button.FlatColorButton;
 import com.elfmcys.yesstevemodel.client.gui.button.FlatIconButton;
@@ -160,7 +160,7 @@ public class PlayerTextureScreen extends Screen {
         graphics.fillGradient(x + 93, y, x + 299, y + 235, 0xff_222222, 0xff_222222);
         graphics.fillGradient(x + 302, y, x + 420, y + 235, 0xff_222222, 0xff_222222);
 
-        player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(cap -> {
+        YsmCaps.modelInfo(player).ifPresent(cap -> {
             Window window = Minecraft.getInstance().getWindow();
             double guiScale = window.getGuiScale();
             int scissorX = (int) ((this.x + 93) * guiScale);

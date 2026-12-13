@@ -1,6 +1,7 @@
 package com.elfmcys.yesstevemodel.client.gui;
 
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
+import net.neoforged.neoforge.network.PacketDistributor;
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.client.ClientModelManager;
 import com.elfmcys.yesstevemodel.client.input.ExtraAnimationKey;
 import com.elfmcys.yesstevemodel.config.GeneralConfig;
@@ -42,7 +43,7 @@ public class AnimationRouletteScreen extends Screen {
         this.y = height / 2 - 8;
 
         if (minecraft != null && minecraft.player != null) {
-            minecraft.player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(cap -> {
+            YsmCaps.modelInfo(minecraft.player).ifPresent(cap -> {
                 ResourceLocation modelId = cap.getModelId();
                 if (ClientModelManager.EXTRA_ANIMATION_NAME.containsKey(ModelIdUtil.getMainId(modelId))) {
                     this.names = ClientModelManager.EXTRA_ANIMATION_NAME.get(ModelIdUtil.getMainId(modelId));
@@ -63,7 +64,7 @@ public class AnimationRouletteScreen extends Screen {
     public boolean mouseClicked(double pMouseX, double pMouseY, int pButton) {
         if (-1 < selectId && selectId < 8 && minecraft != null) {
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-            NetworkHandler.CHANNEL.sendToServer(new SetPlayAnimation(selectId));
+            PacketDistributor.sendToServer(new SetPlayAnimation(selectId));
             if (minecraft.player != null && GeneralConfig.PRINT_ANIMATION_ROULETTE_MSG.get()) {
                 minecraft.player.sendSystemMessage(Component.translatable("message.yes_steve_model.model.animation_roulette.play", selectId));
             }

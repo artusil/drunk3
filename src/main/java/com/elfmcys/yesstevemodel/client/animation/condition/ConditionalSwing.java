@@ -8,8 +8,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.tags.ITagManager;
 
 import java.util.List;
 
@@ -27,14 +25,10 @@ public class ConditionalSwing {
         }
         String substring = name.substring(PRE_SIZE);
         if (name.startsWith(ID_PRE) && ResourceLocation.isValidResourceLocation(substring)) {
-            idTest.add(new ResourceLocation(name.substring(PRE_SIZE)));
+            idTest.add(ResourceLocation.parse(name.substring(PRE_SIZE)));
         }
         if (name.startsWith(TAG_PRE) && ResourceLocation.isValidResourceLocation(substring)) {
-            ITagManager<Item> tags = ForgeRegistries.ITEMS.tags();
-            if (tags == null) {
-                return;
-            }
-            TagKey<Item> tagKey = tags.createTagKey(new ResourceLocation(substring));
+            TagKey<Item> tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(substring));
             tagTest.add(tagKey);
         }
     }
@@ -55,7 +49,7 @@ public class ConditionalSwing {
             return EMPTY;
         }
         ItemStack itemInHand = player.getItemInHand(hand);
-        ResourceLocation registryName = ForgeRegistries.ITEMS.getKey(itemInHand.getItem());
+        ResourceLocation registryName = BuiltInRegistries.ITEM.getKey(itemInHand.getItem());
         if (registryName == null) {
             return EMPTY;
         }
@@ -70,10 +64,6 @@ public class ConditionalSwing {
             return EMPTY;
         }
         ItemStack itemInHand = player.getItemInHand(hand);
-        ITagManager<Item> tags = ForgeRegistries.ITEMS.tags();
-        if (tags == null) {
-            return EMPTY;
-        }
         return tagTest.stream().filter(itemInHand::is).findFirst().map(itemTagKey -> TAG_PRE + itemTagKey.location()).orElse(EMPTY);
     }
 }

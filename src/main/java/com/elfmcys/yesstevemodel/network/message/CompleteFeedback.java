@@ -2,11 +2,35 @@ package com.elfmcys.yesstevemodel.network.message;
 
 import com.elfmcys.yesstevemodel.client.upload.UploadManager;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
+import com.elfmcys.yesstevemodel.YesSteveModel;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
-import java.util.function.Supplier;
 
-public class CompleteFeedback {
+public class CompleteFeedback implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<CompleteFeedback> TYPE = new CustomPacketPayload.Type<>(
+            ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "complete_feedback"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, CompleteFeedback> CODEC = new StreamCodec<>() {
+        @Override
+        public void encode(RegistryFriendlyByteBuf buffer, CompleteFeedback message) {
+            CompleteFeedback.encode(buffer, message);
+        }
+
+        @Override
+        public CompleteFeedback decode(RegistryFriendlyByteBuf buffer) {
+            return CompleteFeedback.decode(buffer);
+        }
+    };
+
+    @Override
+    public CustomPacketPayload.Type<CompleteFeedback> type() {
+        return TYPE;
+    }
+
     public CompleteFeedback() {
     }
 
@@ -17,11 +41,7 @@ public class CompleteFeedback {
         return new CompleteFeedback();
     }
 
-    public static void handle(CompleteFeedback message, Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        if (context.getDirection().getReceptionSide().isClient()) {
+    public static void handle(CompleteFeedback message, IPayloadContext context) {
             context.enqueueWork(UploadManager::finishUpload);
-        }
-        context.setPacketHandled(true);
     }
 }

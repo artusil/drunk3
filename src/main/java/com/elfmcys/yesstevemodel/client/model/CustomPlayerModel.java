@@ -17,16 +17,16 @@ import com.elfmcys.yesstevemodel.util.ModelIdUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
 @SuppressWarnings("all")
 public class CustomPlayerModel extends AnimatedGeoModel {
-    public static final ResourceLocation DEFAULT_MAIN_MODEL = ModelIdUtil.getMainId(new ResourceLocation(YesSteveModel.MOD_ID, "default"));
-    public static final ResourceLocation DEFAULT_MAIN_ANIMATION = ModelIdUtil.getMainId(new ResourceLocation(YesSteveModel.MOD_ID, "default"));
-    public static final ResourceLocation DEFAULT_TEXTURE = new ResourceLocation(YesSteveModel.MOD_ID, "default/default.png");
+    public static final ResourceLocation DEFAULT_MAIN_MODEL = ModelIdUtil.getMainId(ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "default"));
+    public static final ResourceLocation DEFAULT_MAIN_ANIMATION = ModelIdUtil.getMainId(ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "default"));
+    public static final ResourceLocation DEFAULT_TEXTURE = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "default/default.png");
     public static final String FIRST_PERSON_MOD_ID = "firstpersonmod";
     public static float FIRST_PERSON_HEAD_POS;
 

@@ -1,7 +1,7 @@
 package com.elfmcys.yesstevemodel.client.event;
 
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.YesSteveModel;
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
 import com.elfmcys.yesstevemodel.client.entity.CustomPlayerEntity;
 import com.elfmcys.yesstevemodel.client.renderer.CustomPlayerRenderer;
 import com.elfmcys.yesstevemodel.config.GeneralConfig;
@@ -19,15 +19,15 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderArmEvent;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RenderArmEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 
 import java.util.concurrent.ExecutionException;
 
-@Mod.EventBusSubscriber(value = Dist.CLIENT, modid = YesSteveModel.MOD_ID)
+@EventBusSubscriber(value = Dist.CLIENT, modid = YesSteveModel.MOD_ID)
 public class ReplacePlayerHandRenderEvent {
     private static final String LEFT_ARM = "LeftArm";
     private static final String RIGHT_ARM = "RightArm";
@@ -42,7 +42,7 @@ public class ReplacePlayerHandRenderEvent {
         }
         event.setCanceled(true);
         AbstractClientPlayer player = event.getPlayer();
-        player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(cap -> {
+        YsmCaps.modelInfo(player).ifPresent(cap -> {
             ResourceLocation modelId = cap.getModelId();
             GeoModel geoModel = GeckoLibCache.getInstance().getGeoModels().get(ModelIdUtil.getArmId(cap.getModelId()));
             if (geoModel == null || !hasArmBone(event.getArm(), geoModel)) {
@@ -65,7 +65,7 @@ public class ReplacePlayerHandRenderEvent {
 
             if (animatable instanceof CustomPlayerEntity customPlayer) {
                 customPlayer.setTexture(cap.getSelectTexture());
-                if (MinecraftForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))) {
+                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))) {
                     return;
                 }
                 buffer = multiBufferSource.getBuffer(RenderType.entityTranslucent(customPlayer.getTexture()));

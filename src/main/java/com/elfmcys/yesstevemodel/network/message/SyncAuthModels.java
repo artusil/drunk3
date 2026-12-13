@@ -1,18 +1,41 @@
 package com.elfmcys.yesstevemodel.network.message;
 
-import com.elfmcys.yesstevemodel.capability.AuthModelsCapabilityProvider;
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.google.common.collect.Sets;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.network.NetworkEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 import java.util.Set;
-import java.util.function.Supplier;
+import com.elfmcys.yesstevemodel.YesSteveModel;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
-public class SyncAuthModels {
+public class SyncAuthModels implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<SyncAuthModels> TYPE = new CustomPacketPayload.Type<>(
+            ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "sync_auth_models"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SyncAuthModels> CODEC = new StreamCodec<>() {
+        @Override
+        public void encode(RegistryFriendlyByteBuf buffer, SyncAuthModels message) {
+            SyncAuthModels.encode(buffer, message);
+        }
+
+        @Override
+        public SyncAuthModels decode(RegistryFriendlyByteBuf buffer) {
+            return SyncAuthModels.decode(buffer);
+        }
+    };
+
+    @Override
+    public CustomPacketPayload.Type<SyncAuthModels> type() {
+        return TYPE;
+    }
+
     private final Set<ResourceLocation> authModels;
 
     public SyncAuthModels(Set<ResourceLocation> authModels) {
@@ -35,19 +58,15 @@ public class SyncAuthModels {
         return new SyncAuthModels(tmp);
     }
 
-    public static void handle(SyncAuthModels message, Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        if (context.getDirection().getReceptionSide().isClient()) {
+    public static void handle(SyncAuthModels message, IPayloadContext context) {
             context.enqueueWork(() -> handleCapability(message));
-        }
-        context.setPacketHandled(true);
     }
 
     @OnlyIn(Dist.CLIENT)
     private static void handleCapability(SyncAuthModels message) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
-            mc.player.getCapability(AuthModelsCapabilityProvider.AUTH_MODELS_CAP).ifPresent(cap -> cap.setAuthModels(message.authModels));
+            YsmCaps.authModels(mc.player).ifPresent(cap -> cap.setAuthModels(message.authModels));
         }
     }
 }

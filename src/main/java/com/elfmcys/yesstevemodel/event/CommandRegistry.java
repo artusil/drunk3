@@ -9,21 +9,21 @@ import net.minecraft.commands.synchronization.ArgumentTypeInfo;
 import net.minecraft.commands.synchronization.ArgumentTypeInfos;
 import net.minecraft.commands.synchronization.SingletonArgumentInfo;
 import net.minecraft.core.Registry;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
-@Mod.EventBusSubscriber(modid = YesSteveModel.MOD_ID)
+@EventBusSubscriber(modid = YesSteveModel.MOD_ID)
 public final class CommandRegistry {
-    public static final DeferredRegister<ArgumentTypeInfo<?, ?>> COMMAND_ARGUMENT_TYPES = DeferredRegister.create(ForgeRegistries.COMMAND_ARGUMENT_TYPES, YesSteveModel.MOD_ID);
-    public static final RegistryObject<SingletonArgumentInfo<ModelsArgument>> MODELS_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("models", () ->
+    public static final DeferredRegister<ArgumentTypeInfo<?, ?>> COMMAND_ARGUMENT_TYPES = DeferredRegister.create(Registries.COMMAND_ARGUMENT_TYPES, YesSteveModel.MOD_ID);
+    public static final DeferredHolder<SingletonArgumentInfo<ModelsArgument>> MODELS_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("models", () ->
             ArgumentTypeInfos.registerByClass(ModelsArgument.class, SingletonArgumentInfo.contextFree(ModelsArgument::ids)));
-    public static final RegistryObject<SingletonArgumentInfo<AnimationArgument>> ANIMATIONS_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("animations", () ->
+    public static final DeferredHolder<SingletonArgumentInfo<AnimationArgument>> ANIMATIONS_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("animations", () ->
             ArgumentTypeInfos.registerByClass(AnimationArgument.class, SingletonArgumentInfo.contextFree(AnimationArgument::animations)));
-    public static final RegistryObject<SingletonArgumentInfo<TexturesArgument>> TEXTURES_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("textures", () ->
+    public static final DeferredHolder<SingletonArgumentInfo<TexturesArgument>> TEXTURES_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("textures", () ->
             ArgumentTypeInfos.registerByClass(TexturesArgument.class, SingletonArgumentInfo.contextFree(TexturesArgument::ids)));
 
     @SubscribeEvent

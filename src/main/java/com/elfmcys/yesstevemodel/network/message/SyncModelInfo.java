@@ -1,20 +1,44 @@
 package com.elfmcys.yesstevemodel.network.message;
 
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.capability.ModelInfoCapability;
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
 import com.elfmcys.yesstevemodel.util.ThreadTools;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.network.NetworkEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import com.elfmcys.yesstevemodel.YesSteveModel;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
-import java.util.function.Supplier;
 
-public class SyncModelInfo {
+public class SyncModelInfo implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<SyncModelInfo> TYPE = new CustomPacketPayload.Type<>(
+            ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "sync_model_info"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SyncModelInfo> CODEC = new StreamCodec<>() {
+        @Override
+        public void encode(RegistryFriendlyByteBuf buffer, SyncModelInfo message) {
+            SyncModelInfo.encode(buffer, message);
+        }
+
+        @Override
+        public SyncModelInfo decode(RegistryFriendlyByteBuf buffer) {
+            return SyncModelInfo.decode(buffer);
+        }
+    };
+
+    @Override
+    public CustomPacketPayload.Type<SyncModelInfo> type() {
+        return TYPE;
+    }
+
     private final int entityId;
     private final ModelInfoCapability capability;
 
@@ -38,12 +62,8 @@ public class SyncModelInfo {
         return new SyncModelInfo(entityId, cap);
     }
 
-    public static void handle(SyncModelInfo message, Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        if (context.getDirection().getReceptionSide().isClient()) {
+    public static void handle(SyncModelInfo message, IPayloadContext context) {
             context.enqueueWork(() -> handleCapability(message));
-        }
-        context.setPacketHandled(true);
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -59,7 +79,7 @@ public class SyncModelInfo {
                             }
                             Entity entity = mc.level.getEntity(message.entityId);
                             if (entity instanceof Player player) {
-                                player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(cap -> cap.copyFrom(message.capability));
+                                YsmCaps.modelInfo(player).ifPresent(cap -> cap.copyFrom(message.capability));
                             }
                         } catch (InterruptedException e) {
                             throw new RuntimeException(e);

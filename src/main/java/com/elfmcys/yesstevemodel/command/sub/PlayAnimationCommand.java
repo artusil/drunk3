@@ -1,6 +1,6 @@
 package com.elfmcys.yesstevemodel.command.sub;
 
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.command.argument.AnimationArgument;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -32,7 +32,7 @@ public class PlayAnimationCommand {
     private static int playAnimation(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Collection<ServerPlayer> targets = EntityArgument.getPlayers(context, TARGETS_NAME);
         String animation = AnimationArgument.getAnimation(context, ANIMATION_NAME);
-        targets.forEach(player -> player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(cap -> {
+        targets.forEach(player -> YsmCaps.modelInfo(player).ifPresent(cap -> {
             if (STOP.equals(animation)) {
                 cap.stopAnimation();
             } else {

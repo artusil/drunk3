@@ -8,14 +8,38 @@ import com.elfmcys.yesstevemodel.util.ThreadTools;
 import com.elfmcys.yesstevemodel.util.UuidUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
 import org.apache.commons.io.FileUtils;
 
 import java.nio.file.Path;
 import java.util.UUID;
-import java.util.function.Supplier;
+import com.elfmcys.yesstevemodel.YesSteveModel;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
-public class RequestLoadModel {
+public class RequestLoadModel implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<RequestLoadModel> TYPE = new CustomPacketPayload.Type<>(
+            ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "request_load_model"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, RequestLoadModel> CODEC = new StreamCodec<>() {
+        @Override
+        public void encode(RegistryFriendlyByteBuf buffer, RequestLoadModel message) {
+            RequestLoadModel.encode(buffer, message);
+        }
+
+        @Override
+        public RequestLoadModel decode(RegistryFriendlyByteBuf buffer) {
+            return RequestLoadModel.decode(buffer);
+        }
+    };
+
+    @Override
+    public CustomPacketPayload.Type<RequestLoadModel> type() {
+        return TYPE;
+    }
+
     private final String fileName;
 
     public RequestLoadModel(String fileName) {
@@ -30,15 +54,11 @@ public class RequestLoadModel {
         return new RequestLoadModel(buf.readUtf());
     }
 
-    public static void handle(RequestLoadModel message, Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        if (context.getDirection().getReceptionSide().isClient()) {
+    public static void handle(RequestLoadModel message, IPayloadContext context) {
             context.enqueueWork(() -> {
                 ClientModelManager.CACHE_MD5.add(message.fileName);
                 loadModel(message.fileName);
             });
-        }
-        context.setPacketHandled(true);
     }
 
     public static void loadModel(String fileName) {

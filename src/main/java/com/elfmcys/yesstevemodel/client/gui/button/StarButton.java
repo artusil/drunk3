@@ -1,8 +1,8 @@
 package com.elfmcys.yesstevemodel.client.gui.button;
 
+import net.neoforged.neoforge.network.PacketDistributor;
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.YesSteveModel;
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
-import com.elfmcys.yesstevemodel.capability.StarModelsCapabilityProvider;
 import com.elfmcys.yesstevemodel.network.NetworkHandler;
 import com.elfmcys.yesstevemodel.network.message.SetStarModel;
 import com.elfmcys.yesstevemodel.util.Keep;
@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 public class StarButton extends FlatColorButton {
-    private final static ResourceLocation ICON = new ResourceLocation(YesSteveModel.MOD_ID, "texture/icon.png");
+    private final static ResourceLocation ICON = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "texture/icon.png");
 
     public StarButton(int x, int y) {
         super(x, y, 20, 20, Component.empty(), (b) -> {
@@ -31,7 +31,7 @@ public class StarButton extends FlatColorButton {
         int startY = (this.height - 16) / 2;
         LocalPlayer player = Minecraft.getInstance().player;
         if (player != null) {
-            player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(modelInfoCap -> player.getCapability(StarModelsCapabilityProvider.STAR_MODELS_CAP).ifPresent(starModelsCap -> {
+            YsmCaps.modelInfo(player).ifPresent(modelInfoCap -> YsmCaps.starModels(player).ifPresent(starModelsCap -> {
                 ResourceLocation modelId = modelInfoCap.getModelId();
                 if (starModelsCap.containModel(modelId)) {
                     graphics.blit(ICON, this.getX() + startX, this.getY() + startY, 16, 16, 16, 0, 16, 16, 256, 256);
@@ -47,14 +47,14 @@ public class StarButton extends FlatColorButton {
     public void onPress() {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player != null) {
-            player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(modelInfoCap -> player.getCapability(StarModelsCapabilityProvider.STAR_MODELS_CAP).ifPresent(starModelsCap -> {
+            YsmCaps.modelInfo(player).ifPresent(modelInfoCap -> YsmCaps.starModels(player).ifPresent(starModelsCap -> {
                 ResourceLocation modelId = modelInfoCap.getModelId();
                 if (starModelsCap.containModel(modelId)) {
                     starModelsCap.removeModel(modelId);
-                    NetworkHandler.CHANNEL.sendToServer(SetStarModel.remove(modelId));
+                    PacketDistributor.sendToServer(SetStarModel.remove(modelId));
                 } else {
                     starModelsCap.addModel(modelId);
-                    NetworkHandler.CHANNEL.sendToServer(SetStarModel.add(modelId));
+                    PacketDistributor.sendToServer(SetStarModel.add(modelId));
                 }
             }));
         }

@@ -1,8 +1,7 @@
 package com.elfmcys.yesstevemodel.command.sub;
 
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.YesSteveModel;
-import com.elfmcys.yesstevemodel.capability.AuthModelsCapabilityProvider;
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
 import com.elfmcys.yesstevemodel.command.argument.ModelsArgument;
 import com.elfmcys.yesstevemodel.model.ServerModelManager;
 import com.elfmcys.yesstevemodel.network.NetworkHandler;
@@ -51,8 +50,8 @@ public class AuthCommand {
                     modelName), true);
             return Command.SINGLE_SUCCESS;
         }
-        targets.forEach(player -> player.getCapability(AuthModelsCapabilityProvider.AUTH_MODELS_CAP).ifPresent(cap -> {
-            ResourceLocation modelId = new ResourceLocation(YesSteveModel.MOD_ID, modelName);
+        targets.forEach(player -> YsmCaps.authModels(player).ifPresent(cap -> {
+            ResourceLocation modelId = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, modelName);
             cap.addModel(modelId);
             NetworkHandler.sendToClientPlayer(new SyncAuthModels(cap.getAuthModels()), player);
             context.getSource().sendSuccess(() -> Component.translatable("commands.yes_steve_model.auth_model.add.info",
@@ -63,8 +62,8 @@ public class AuthCommand {
 
     private static int addAllAuthModel(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Collection<ServerPlayer> targets = EntityArgument.getPlayers(context, TARGETS_NAME);
-        targets.forEach(player -> player.getCapability(AuthModelsCapabilityProvider.AUTH_MODELS_CAP).ifPresent(cap -> {
-            ServerModelManager.CACHE_NAME_INFO.keySet().forEach(name -> cap.addModel(new ResourceLocation(YesSteveModel.MOD_ID, name)));
+        targets.forEach(player -> YsmCaps.authModels(player).ifPresent(cap -> {
+            ServerModelManager.CACHE_NAME_INFO.keySet().forEach(name -> cap.addModel(ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, name)));
             NetworkHandler.sendToClientPlayer(new SyncAuthModels(cap.getAuthModels()), player);
             context.getSource().sendSuccess(() -> Component.translatable("commands.yes_steve_model.auth_model.all.info",
                     player.getScoreboardName()), true);
@@ -74,13 +73,13 @@ public class AuthCommand {
 
     private static int removeAuthModel(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Collection<ServerPlayer> targets = EntityArgument.getPlayers(context, TARGETS_NAME);
-        ResourceLocation modelId = new ResourceLocation(YesSteveModel.MOD_ID, ModelsArgument.getModel(context, MODEL_ID_NAME));
-        targets.forEach(player -> player.getCapability(AuthModelsCapabilityProvider.AUTH_MODELS_CAP).ifPresent(ownModelsCap -> {
+        ResourceLocation modelId = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, ModelsArgument.getModel(context, MODEL_ID_NAME));
+        targets.forEach(player -> YsmCaps.authModels(player).ifPresent(ownModelsCap -> {
             ownModelsCap.removeModel(modelId);
-            player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(modelIdCap -> {
+            YsmCaps.modelInfo(player).ifPresent(modelIdCap -> {
                 if (ServerModelManager.AUTH_MODELS.contains(modelIdCap.getModelId().getPath()) && !ownModelsCap.containModel(modelIdCap.getModelId())) {
-                    ResourceLocation defaultModelId = new ResourceLocation(YesSteveModel.MOD_ID, "default");
-                    ResourceLocation defaultTextureId = new ResourceLocation(YesSteveModel.MOD_ID, "default/default.png");
+                    ResourceLocation defaultModelId = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "default");
+                    ResourceLocation defaultTextureId = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "default/default.png");
                     modelIdCap.setModelAndTexture(defaultModelId, defaultTextureId);
                 }
             });
@@ -93,11 +92,11 @@ public class AuthCommand {
 
     private static int clearAuthModel(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Collection<ServerPlayer> targets = EntityArgument.getPlayers(context, TARGETS_NAME);
-        targets.forEach(player -> player.getCapability(AuthModelsCapabilityProvider.AUTH_MODELS_CAP).ifPresent(ownModelCap -> {
+        targets.forEach(player -> YsmCaps.authModels(player).ifPresent(ownModelCap -> {
             ownModelCap.clear();
-            player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(modelIdCap -> {
-                ResourceLocation defaultModelId = new ResourceLocation(YesSteveModel.MOD_ID, "default");
-                ResourceLocation defaultTextureId = new ResourceLocation(YesSteveModel.MOD_ID, "default/default.png");
+            YsmCaps.modelInfo(player).ifPresent(modelIdCap -> {
+                ResourceLocation defaultModelId = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "default");
+                ResourceLocation defaultTextureId = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "default/default.png");
                 modelIdCap.setModelAndTexture(defaultModelId, defaultTextureId);
             });
             NetworkHandler.sendToClientPlayer(new SyncAuthModels(ownModelCap.getAuthModels()), player);

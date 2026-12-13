@@ -1,5 +1,6 @@
 package com.elfmcys.yesstevemodel.client;
 
+import net.neoforged.neoforge.network.PacketDistributor;
 import com.elfmcys.yesstevemodel.YesSteveModel;
 import com.elfmcys.yesstevemodel.client.animation.condition.ConditionManager;
 import com.elfmcys.yesstevemodel.client.texture.OuterFileTexture;
@@ -62,7 +63,7 @@ public class ClientModelManager {
     public static byte[] PASSWORD;
 
     public static void registerAll(ModelData data) {
-        ResourceLocation modelId = new ResourceLocation(YesSteveModel.MOD_ID, data.getModelId());
+        ResourceLocation modelId = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, data.getModelId());
         if (data.isAuth()) {
             AUTH_MODELS.add(data.getModelId());
         }
@@ -186,7 +187,7 @@ public class ClientModelManager {
                 while (Minecraft.getInstance().getConnection() == null) {
                     Thread.sleep(500);
                 }
-                NetworkHandler.CHANNEL.sendToServer(syncModelFiles);
+                PacketDistributor.sendToServer(syncModelFiles);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }

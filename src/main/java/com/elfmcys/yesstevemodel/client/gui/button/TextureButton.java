@@ -1,6 +1,7 @@
 package com.elfmcys.yesstevemodel.client.gui.button;
 
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
+import net.neoforged.neoforge.network.PacketDistributor;
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.network.NetworkHandler;
 import com.elfmcys.yesstevemodel.network.message.SetModelAndTexture;
 import com.elfmcys.yesstevemodel.util.Keep;
@@ -38,10 +39,10 @@ public class TextureButton extends Button {
     public void onPress() {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player != null) {
-            player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(cap ->
+            YsmCaps.modelInfo(player).ifPresent(cap ->
                     cap.setModelAndTexture(modelId, textureId));
         }
-        NetworkHandler.CHANNEL.sendToServer(new SetModelAndTexture(modelId, textureId));
+        PacketDistributor.sendToServer(new SetModelAndTexture(modelId, textureId));
     }
 
     @Override

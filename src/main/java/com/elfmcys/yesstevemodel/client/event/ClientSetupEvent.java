@@ -6,17 +6,17 @@ import com.elfmcys.yesstevemodel.client.compat.FirstPersonCompat;
 import com.elfmcys.yesstevemodel.client.gui.DebugAnimationScreen;
 import com.elfmcys.yesstevemodel.client.gui.ExtraPlayerScreen;
 import com.elfmcys.yesstevemodel.client.input.*;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 
-import static net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.DEBUG_TEXT;
-
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT, modid = YesSteveModel.MOD_ID)
+@EventBusSubscriber(value = Dist.CLIENT, modid = YesSteveModel.MOD_ID)
 public class ClientSetupEvent {
     public static final String FIRST_PERSON_MOD_ID = "firstpersonmod";
 
@@ -30,7 +30,7 @@ public class ClientSetupEvent {
     }
 
     @SubscribeEvent
-    public static void onClientSetup(RegisterKeyMappingsEvent event) {
+    public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(PlayerModelScreenKey.PLAYER_MODEL_KEY);
         event.register(AnimationRouletteKey.ANIMATION_ROULETTE_KEY);
         event.register(DebugAnimationKey.DEBUG_ANIMATION_KEY);
@@ -39,8 +39,10 @@ public class ClientSetupEvent {
     }
 
     @SubscribeEvent
-    public static void onRegisterGuiOverlays(RegisterGuiOverlaysEvent event) {
-        event.registerAbove(DEBUG_TEXT.id(), "ysm_debug_info", new DebugAnimationScreen());
-        event.registerAbove(DEBUG_TEXT.id(), "ysm_extra_player", new ExtraPlayerScreen());
+    public static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
+        event.registerAbove(VanillaGuiLayers.DEBUG_OVERLAY,
+                ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "ysm_debug_info"), new DebugAnimationScreen());
+        event.registerAbove(VanillaGuiLayers.DEBUG_OVERLAY,
+                ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "ysm_extra_player"), new ExtraPlayerScreen());
     }
 }

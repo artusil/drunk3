@@ -4,14 +4,38 @@ import com.elfmcys.yesstevemodel.model.ServerModelManager;
 import com.elfmcys.yesstevemodel.network.NetworkHandler;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 import org.apache.commons.io.FileUtils;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.function.Supplier;
+import com.elfmcys.yesstevemodel.YesSteveModel;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.codec.StreamCodec;
 
-public class UploadFile {
+public class UploadFile implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<UploadFile> TYPE = new CustomPacketPayload.Type<>(
+            ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "upload_file"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, UploadFile> CODEC = new StreamCodec<>() {
+        @Override
+        public void encode(RegistryFriendlyByteBuf buffer, UploadFile message) {
+            UploadFile.encode(buffer, message);
+        }
+
+        @Override
+        public UploadFile decode(RegistryFriendlyByteBuf buffer) {
+            return UploadFile.decode(buffer);
+        }
+    };
+
+    @Override
+    public CustomPacketPayload.Type<UploadFile> type() {
+        return TYPE;
+    }
+
     private final String name;
     private final byte[] fileBytes;
     private final Dir dir;
@@ -35,12 +59,13 @@ public class UploadFile {
         return new UploadFile(name, bytes, dirOut);
     }
 
-    public static void handle(UploadFile message, Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        if (context.getDirection().getReceptionSide().isServer() && context.getSender() != null && context.getSender().hasPermissions(4)) {
-            context.enqueueWork(() -> writeFile(message, context.getSender()));
-        }
-        context.setPacketHandled(true);
+    public static void handle(UploadFile message, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (!(context.player() instanceof ServerPlayer sender) || !sender.hasPermissions(4)) {
+                return;
+            }
+            writeFile(message, sender);
+        });
     }
 
     private static void writeFile(UploadFile message, ServerPlayer player) {

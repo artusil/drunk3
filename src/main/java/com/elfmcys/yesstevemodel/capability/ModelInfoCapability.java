@@ -3,11 +3,12 @@ package com.elfmcys.yesstevemodel.capability;
 import com.elfmcys.yesstevemodel.YesSteveModel;
 import com.elfmcys.yesstevemodel.config.GeneralConfig;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.INBTSerializable;
 import net.minecraft.resources.ResourceLocation;
 
-public class ModelInfoCapability {
-    private ResourceLocation modelId = new ResourceLocation(YesSteveModel.MOD_ID, GeneralConfig.DEFAULT_MODEL_ID.get());
-    private ResourceLocation selectTexture = new ResourceLocation(YesSteveModel.MOD_ID, GeneralConfig.DEFAULT_MODEL_ID.get() + "/" + GeneralConfig.DEFAULT_MODEL_TEXTURE.get());
+public class ModelInfoCapability implements INBTSerializable<CompoundTag> {
+    private ResourceLocation modelId = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, GeneralConfig.DEFAULT_MODEL_ID.get());
+    private ResourceLocation selectTexture = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, GeneralConfig.DEFAULT_MODEL_ID.get() + "/" + GeneralConfig.DEFAULT_MODEL_TEXTURE.get());
     private String animation = "idle";
     private boolean playAnimation = false;
     private boolean dirty;
@@ -80,8 +81,8 @@ public class ModelInfoCapability {
     }
 
     public void deserializeNBT(CompoundTag nbt) {
-        this.modelId = new ResourceLocation(nbt.getString("model_id"));
-        this.selectTexture = new ResourceLocation(nbt.getString("select_texture"));
+        this.modelId = ResourceLocation.parse(nbt.getString("model_id"));
+        this.selectTexture = ResourceLocation.parse(nbt.getString("select_texture"));
         this.animation = nbt.getString("animation");
         this.playAnimation = nbt.getBoolean("play_animation");
     }

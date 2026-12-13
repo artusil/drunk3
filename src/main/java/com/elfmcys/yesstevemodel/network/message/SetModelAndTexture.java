@@ -1,16 +1,38 @@
 package com.elfmcys.yesstevemodel.network.message;
 
-import com.elfmcys.yesstevemodel.capability.AuthModelsCapabilityProvider;
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.model.ServerModelManager;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.elfmcys.yesstevemodel.YesSteveModel;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
-import java.util.function.Supplier;
 
-public class SetModelAndTexture {
+public class SetModelAndTexture implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<SetModelAndTexture> TYPE = new CustomPacketPayload.Type<>(
+            ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "set_model_and_texture"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SetModelAndTexture> CODEC = new StreamCodec<>() {
+        @Override
+        public void encode(RegistryFriendlyByteBuf buffer, SetModelAndTexture message) {
+            SetModelAndTexture.encode(buffer, message);
+        }
+
+        @Override
+        public SetModelAndTexture decode(RegistryFriendlyByteBuf buffer) {
+            return SetModelAndTexture.decode(buffer);
+        }
+    };
+
+    @Override
+    public CustomPacketPayload.Type<SetModelAndTexture> type() {
+        return TYPE;
+    }
+
     private final ResourceLocation modelId;
     private final ResourceLocation selectTexture;
 
@@ -28,22 +50,18 @@ public class SetModelAndTexture {
         return new SetModelAndTexture(buf.readResourceLocation(), buf.readResourceLocation());
     }
 
-    public static void handle(SetModelAndTexture message, Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        if (context.getDirection().getReceptionSide().isServer()) {
+    public static void handle(SetModelAndTexture message, IPayloadContext context) {
             context.enqueueWork(() -> {
-                ServerPlayer sender = context.getSender();
+                ServerPlayer sender = (ServerPlayer) context.player();
                 if (sender == null) {
                     return;
                 }
                 handleCapability(message, sender);
             });
-        }
-        context.setPacketHandled(true);
     }
 
     private static void handleCapability(SetModelAndTexture message, ServerPlayer sender) {
-        sender.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(modelIdCap -> sender.getCapability(AuthModelsCapabilityProvider.AUTH_MODELS_CAP).ifPresent(ownModelsCap -> {
+        YsmCaps.modelInfo(sender).ifPresent(modelIdCap -> YsmCaps.authModels(sender).ifPresent(ownModelsCap -> {
             if (!ServerModelManager.AUTH_MODELS.contains(message.modelId.getPath()) || ownModelsCap.containModel(message.modelId)) {
                 modelIdCap.setModelAndTexture(message.modelId, message.selectTexture);
             }

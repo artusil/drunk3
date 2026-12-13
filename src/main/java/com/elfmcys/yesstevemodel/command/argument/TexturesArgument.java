@@ -14,8 +14,8 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Collection;
@@ -56,7 +56,7 @@ public class TexturesArgument implements ArgumentType<String> {
                     return SharedSuggestionProvider.suggest(textures, builder);
                 }
             } else {
-                ResourceLocation modelId = new ResourceLocation(YesSteveModel.MOD_ID, modelName);
+                ResourceLocation modelId = ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, modelName);
                 if (ClientModelManager.MODELS.containsKey(modelId)) {
                     List<ResourceLocation> textures = ClientModelManager.MODELS.get(modelId);
                     Stream<String> stream = textures.stream().map(ModelIdUtil::getSubNameFromId).filter(StringUtils::isNoneBlank);

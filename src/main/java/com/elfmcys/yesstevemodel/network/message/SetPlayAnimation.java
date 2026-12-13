@@ -1,13 +1,37 @@
 package com.elfmcys.yesstevemodel.network.message;
 
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.elfmcys.yesstevemodel.YesSteveModel;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
-import java.util.function.Supplier;
 
-public class SetPlayAnimation {
+public class SetPlayAnimation implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<SetPlayAnimation> TYPE = new CustomPacketPayload.Type<>(
+            ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "set_play_animation"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SetPlayAnimation> CODEC = new StreamCodec<>() {
+        @Override
+        public void encode(RegistryFriendlyByteBuf buffer, SetPlayAnimation message) {
+            SetPlayAnimation.encode(buffer, message);
+        }
+
+        @Override
+        public SetPlayAnimation decode(RegistryFriendlyByteBuf buffer) {
+            return SetPlayAnimation.decode(buffer);
+        }
+    };
+
+    @Override
+    public CustomPacketPayload.Type<SetPlayAnimation> type() {
+        return TYPE;
+    }
+
     private static final int STOP = -1;
     private final int extraAnimationId;
 
@@ -27,11 +51,9 @@ public class SetPlayAnimation {
         return new SetPlayAnimation(buf.readInt());
     }
 
-    public static void handle(SetPlayAnimation message, Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        if (context.getDirection().getReceptionSide().isServer()) {
+    public static void handle(SetPlayAnimation message, IPayloadContext context) {
             context.enqueueWork(() -> {
-                ServerPlayer sender = context.getSender();
+                ServerPlayer sender = (ServerPlayer) context.player();
                 if (sender == null) {
                     return;
                 }
@@ -39,12 +61,10 @@ public class SetPlayAnimation {
                     handleCapability(message, sender);
                 }
             });
-        }
-        context.setPacketHandled(true);
     }
 
     private static void handleCapability(SetPlayAnimation message, ServerPlayer sender) {
-        sender.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(modelIdCap -> {
+        YsmCaps.modelInfo(sender).ifPresent(modelIdCap -> {
             if (message.extraAnimationId == STOP) {
                 modelIdCap.stopAnimation();
             } else {

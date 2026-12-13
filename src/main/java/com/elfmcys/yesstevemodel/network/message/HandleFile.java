@@ -2,15 +2,40 @@ package com.elfmcys.yesstevemodel.network.message;
 
 import com.elfmcys.yesstevemodel.model.ServerModelManager;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
+import net.minecraft.server.level.ServerPlayer;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.function.Supplier;
+import com.elfmcys.yesstevemodel.YesSteveModel;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.codec.StreamCodec;
 
-public class HandleFile {
+public class HandleFile implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<HandleFile> TYPE = new CustomPacketPayload.Type<>(
+            ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "handle_file"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, HandleFile> CODEC = new StreamCodec<>() {
+        @Override
+        public void encode(RegistryFriendlyByteBuf buffer, HandleFile message) {
+            HandleFile.encode(buffer, message);
+        }
+
+        @Override
+        public HandleFile decode(RegistryFriendlyByteBuf buffer) {
+            return HandleFile.decode(buffer);
+        }
+    };
+
+    @Override
+    public CustomPacketPayload.Type<HandleFile> type() {
+        return TYPE;
+    }
+
     private final String name;
     private final UploadFile.Dir dir;
     private final String action;
@@ -34,10 +59,11 @@ public class HandleFile {
         return new HandleFile(buf.readUtf(), buf.readEnum(UploadFile.Dir.class), buf.readUtf(), buf.readUtf());
     }
 
-    public static void handle(HandleFile message, Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        if (context.getDirection().getReceptionSide().isServer() && context.getSender() != null && context.getSender().hasPermissions(4)) {
-            context.enqueueWork(() -> {
+    public static void handle(HandleFile message, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (!(context.player() instanceof ServerPlayer sender) || !sender.hasPermissions(4)) {
+                return;
+            }
                 if (message.dir == UploadFile.Dir.CUSTOM) {
                     String actionIn = message.action;
                     File file = ServerModelManager.CUSTOM.resolve(message.name).toFile();
@@ -109,8 +135,6 @@ public class HandleFile {
                         }
                     }
                 }
-            });
-        }
-        context.setPacketHandled(true);
+        });
     }
 }

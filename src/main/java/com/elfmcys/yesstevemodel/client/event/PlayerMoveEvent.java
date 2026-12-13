@@ -1,26 +1,27 @@
 package com.elfmcys.yesstevemodel.client.event;
 
+import net.neoforged.neoforge.network.PacketDistributor;
+import com.elfmcys.yesstevemodel.capability.YsmCaps;
 import com.elfmcys.yesstevemodel.YesSteveModel;
-import com.elfmcys.yesstevemodel.capability.ModelInfoCapabilityProvider;
 import com.elfmcys.yesstevemodel.network.NetworkHandler;
 import com.elfmcys.yesstevemodel.network.message.SetPlayAnimation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 
-@Mod.EventBusSubscriber(value = Dist.CLIENT, modid = YesSteveModel.MOD_ID)
+@EventBusSubscriber(value = Dist.CLIENT, modid = YesSteveModel.MOD_ID)
 public class PlayerMoveEvent {
     @SubscribeEvent
     public static void onKeyboardInput(InputEvent.Key event) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (isMoveKey() && player != null) {
-            player.getCapability(ModelInfoCapabilityProvider.MODEL_INFO_CAP).ifPresent(cap -> {
+            YsmCaps.modelInfo(player).ifPresent(cap -> {
                 if (cap.isPlayAnimation()) {
-                    NetworkHandler.CHANNEL.sendToServer(SetPlayAnimation.stop());
+                    PacketDistributor.sendToServer(SetPlayAnimation.stop());
                 }
             });
         }

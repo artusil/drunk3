@@ -1,56 +1,50 @@
 package com.elfmcys.yesstevemodel.network;
 
-import com.elfmcys.yesstevemodel.YesSteveModel;
-import com.elfmcys.yesstevemodel.network.message.*;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
+import com.elfmcys.yesstevemodel.network.message.CompleteFeedback;
+import com.elfmcys.yesstevemodel.network.message.HandleFile;
+import com.elfmcys.yesstevemodel.network.message.RefreshModelManage;
+import com.elfmcys.yesstevemodel.network.message.RequestLoadModel;
+import com.elfmcys.yesstevemodel.network.message.RequestServerModelInfo;
+import com.elfmcys.yesstevemodel.network.message.RequestSyncModel;
+import com.elfmcys.yesstevemodel.network.message.SendModelFile;
+import com.elfmcys.yesstevemodel.network.message.SetModelAndTexture;
+import com.elfmcys.yesstevemodel.network.message.SetPlayAnimation;
+import com.elfmcys.yesstevemodel.network.message.SetStarModel;
+import com.elfmcys.yesstevemodel.network.message.SyncAuthModels;
+import com.elfmcys.yesstevemodel.network.message.SyncModelFiles;
+import com.elfmcys.yesstevemodel.network.message.SyncModelInfo;
+import com.elfmcys.yesstevemodel.network.message.SyncStarModels;
+import com.elfmcys.yesstevemodel.network.message.UploadFile;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.simple.SimpleChannel;
-
-import java.util.Optional;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class NetworkHandler {
     private static final String VERSION = "1.0.0";
-    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(YesSteveModel.MOD_ID, "network"),
-            () -> VERSION, it -> it.equals(VERSION), it -> it.equals(VERSION));
 
-    public static void init() {
-        CHANNEL.registerMessage(0, SyncModelFiles.class, SyncModelFiles::encode, SyncModelFiles::decode, SyncModelFiles::handle,
-                Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CHANNEL.registerMessage(1, SendModelFile.class, SendModelFile::encode, SendModelFile::decode, SendModelFile::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(2, RequestSyncModel.class, RequestSyncModel::encode, RequestSyncModel::decode, RequestSyncModel::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(3, RequestLoadModel.class, RequestLoadModel::encode, RequestLoadModel::decode, RequestLoadModel::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(4, SyncModelInfo.class, SyncModelInfo::encode, SyncModelInfo::decode, SyncModelInfo::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(5, SetModelAndTexture.class, SetModelAndTexture::encode, SetModelAndTexture::decode, SetModelAndTexture::handle,
-                Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CHANNEL.registerMessage(6, SyncAuthModels.class, SyncAuthModels::encode, SyncAuthModels::decode, SyncAuthModels::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(7, SetPlayAnimation.class, SetPlayAnimation::encode, SetPlayAnimation::decode, SetPlayAnimation::handle,
-                Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CHANNEL.registerMessage(8, SyncStarModels.class, SyncStarModels::encode, SyncStarModels::decode, SyncStarModels::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(9, SetStarModel.class, SetStarModel::encode, SetStarModel::decode, SetStarModel::handle,
-                Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CHANNEL.registerMessage(10, RequestServerModelInfo.class, RequestServerModelInfo::encode, RequestServerModelInfo::decode, RequestServerModelInfo::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(11, UploadFile.class, UploadFile::encode, UploadFile::decode, UploadFile::handle,
-                Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CHANNEL.registerMessage(12, CompleteFeedback.class, CompleteFeedback::encode, CompleteFeedback::decode, CompleteFeedback::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(13, RefreshModelManage.class, RefreshModelManage::encode, RefreshModelManage::decode, RefreshModelManage::handle,
-                Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CHANNEL.registerMessage(14, HandleFile.class, HandleFile::encode, HandleFile::decode, HandleFile::handle,
-                Optional.of(NetworkDirection.PLAY_TO_SERVER));
+    public static void init(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar(VERSION);
+        registrar.playToServer(SyncModelFiles.TYPE, SyncModelFiles.CODEC, SyncModelFiles::handle);
+        registrar.playToClient(SendModelFile.TYPE, SendModelFile.CODEC, SendModelFile::handle);
+        registrar.playToServer(RequestSyncModel.TYPE, RequestSyncModel.CODEC, RequestSyncModel::handle);
+        registrar.playToClient(RequestLoadModel.TYPE, RequestLoadModel.CODEC, RequestLoadModel::handle);
+        registrar.playToClient(SyncModelInfo.TYPE, SyncModelInfo.CODEC, SyncModelInfo::handle);
+        registrar.playToServer(SetModelAndTexture.TYPE, SetModelAndTexture.CODEC, SetModelAndTexture::handle);
+        registrar.playToClient(SyncAuthModels.TYPE, SyncAuthModels.CODEC, SyncAuthModels::handle);
+        registrar.playToServer(SetPlayAnimation.TYPE, SetPlayAnimation.CODEC, SetPlayAnimation::handle);
+        registrar.playToClient(SyncStarModels.TYPE, SyncStarModels.CODEC, SyncStarModels::handle);
+        registrar.playToServer(SetStarModel.TYPE, SetStarModel.CODEC, SetStarModel::handle);
+        registrar.playToClient(RequestServerModelInfo.TYPE, RequestServerModelInfo.CODEC, RequestServerModelInfo::handle);
+        registrar.playToServer(UploadFile.TYPE, UploadFile.CODEC, UploadFile::handle);
+        registrar.playToClient(CompleteFeedback.TYPE, CompleteFeedback.CODEC, CompleteFeedback::handle);
+        registrar.playToServer(RefreshModelManage.TYPE, RefreshModelManage.CODEC, RefreshModelManage::handle);
+        registrar.playToServer(HandleFile.TYPE, HandleFile.CODEC, HandleFile::handle);
     }
 
-    public static void sendToClientPlayer(Object message, Player player) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer) player), message);
+    public static void sendToClientPlayer(CustomPacketPayload message, Player player) {
+        PacketDistributor.sendToPlayer((ServerPlayer) player, message);
     }
 }

@@ -8,18 +8,42 @@ import com.elfmcys.yesstevemodel.util.UuidUtils;
 import com.google.common.collect.Lists;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 import org.apache.commons.io.FileUtils;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.List;
-import java.util.function.Supplier;
 
 import static com.elfmcys.yesstevemodel.model.ServerModelManager.*;
+import com.elfmcys.yesstevemodel.YesSteveModel;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
-public class SyncModelFiles {
+public class SyncModelFiles implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<SyncModelFiles> TYPE = new CustomPacketPayload.Type<>(
+            ResourceLocation.fromNamespaceAndPath(YesSteveModel.MOD_ID, "sync_model_files"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SyncModelFiles> CODEC = new StreamCodec<>() {
+        @Override
+        public void encode(RegistryFriendlyByteBuf buffer, SyncModelFiles message) {
+            SyncModelFiles.encode(buffer, message);
+        }
+
+        @Override
+        public SyncModelFiles decode(RegistryFriendlyByteBuf buffer) {
+            return SyncModelFiles.decode(buffer);
+        }
+    };
+
+    @Override
+    public CustomPacketPayload.Type<SyncModelFiles> type() {
+        return TYPE;
+    }
+
     private final String[] md5Info;
 
     public SyncModelFiles(String[] md5Info) {
@@ -42,19 +66,15 @@ public class SyncModelFiles {
         return new SyncModelFiles(output);
     }
 
-    public static void handle(SyncModelFiles message, Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        if (context.getDirection().getReceptionSide().isServer()) {
+    public static void handle(SyncModelFiles message, IPayloadContext context) {
             context.enqueueWork(() -> {
-                ServerPlayer sender = context.getSender();
+                ServerPlayer sender = (ServerPlayer) context.player();
                 if (sender == null) {
                     return;
                 }
                 sendPassword(sender);
                 sendModelFiles(message.md5Info, sender);
             });
-        }
-        context.setPacketHandled(true);
     }
 
     private static void sendModelFiles(String[] md5Info, ServerPlayer sender) {
