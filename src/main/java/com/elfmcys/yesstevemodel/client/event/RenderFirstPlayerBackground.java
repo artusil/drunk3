@@ -83,7 +83,7 @@ public class RenderFirstPlayerBackground {
 
             if (animatable instanceof CustomPlayerEntity customPlayer) {
                 customPlayer.setTexture(cap.getSelectTexture());
-                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId)).isCanceled() {
+                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId)).isCanceled()) {
                     return;
                 }
                 buffer = multiBufferSource.getBuffer(RenderType.entityTranslucent(customPlayer.getTexture()));
