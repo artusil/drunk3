@@ -294,6 +294,6 @@ import net.minecraft.world.phys.Vec3;
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
 
 
-BUILD FAILED in 9s
+BUILD FAILED in 17s
 1 actionable task: 1 executed
 BUILD_FAILED
