@@ -50,7 +50,7 @@ public class CustomPlayerRenderer extends GeoReplacedEntityRenderer<CustomPlayer
                 this.animatable.setMainModel(ModelIdUtil.getMainId(cap.getModelId()));
                 this.animatable.setTexture(cap.getSelectTexture());
             });
-            if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, this.animatable, ModelIdUtil.getModelIdFromMainId(this.animatable.getMainModel())))).isCanceled() {
+            if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, this.animatable, ModelIdUtil.getModelIdFromMainId(this.animatable.getMainModel()))).isCanceled() {
                 return;
             }
         }
