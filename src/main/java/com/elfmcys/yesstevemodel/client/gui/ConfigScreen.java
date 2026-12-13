@@ -25,11 +25,11 @@ public class ConfigScreen extends Screen {
 
         addRenderableWidget(new FlatColorButton(x + 5, y, 80, 18, Component.translatable("gui.yes_steve_model.model.return"), (b) -> this.getMinecraft().setScreen(parent)));
 
-        addRenderableWidget(new ConfigCheckBox(x + 5, y + 25, "disable_self_model", GeneralConfig.DISABLE_SELF_MODEL));
-        addRenderableWidget(new ConfigCheckBox(x + 5, y + 47, "disable_other_model", GeneralConfig.DISABLE_OTHER_MODEL));
-        addRenderableWidget(new ConfigCheckBox(x + 5, y + 69, "print_animation_roulette_msg", GeneralConfig.PRINT_ANIMATION_ROULETTE_MSG));
-        addRenderableWidget(new ConfigCheckBox(x + 5, y + 91, "disable_self_hands", GeneralConfig.DISABLE_SELF_HANDS));
-        addRenderableWidget(new ConfigCheckBox(x + 5, y + 112, "disable_player_render", ExtraPlayerScreenConfig.DISABLE_PLAYER_RENDER));
+        addRenderableWidget(ConfigCheckBox.create(x + 5, y + 25, "disable_self_model", GeneralConfig.DISABLE_SELF_MODEL));
+        addRenderableWidget(ConfigCheckBox.create(x + 5, y + 47, "disable_other_model", GeneralConfig.DISABLE_OTHER_MODEL));
+        addRenderableWidget(ConfigCheckBox.create(x + 5, y + 69, "print_animation_roulette_msg", GeneralConfig.PRINT_ANIMATION_ROULETTE_MSG));
+        addRenderableWidget(ConfigCheckBox.create(x + 5, y + 91, "disable_self_hands", GeneralConfig.DISABLE_SELF_HANDS));
+        addRenderableWidget(ConfigCheckBox.create(x + 5, y + 112, "disable_player_render", ExtraPlayerScreenConfig.DISABLE_PLAYER_RENDER));
     }
 
     @Override

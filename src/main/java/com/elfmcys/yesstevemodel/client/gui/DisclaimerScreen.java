@@ -36,7 +36,7 @@ public class DisclaimerScreen extends Screen {
 
         MutableComponent readCheckboxText = Component.translatable("gui.yes_steve_model.disclaimer.read");
         int readTextWidth = font.width(readCheckboxText);
-        readCheckbox = new Checkbox((width - readTextWidth) / 2, y + totalHeight - 50, readCheckboxText, this.font, !GeneralConfig.DISCLAIMER_SHOW.get(), Checkbox.OnValueChange.NOP);
+        readCheckbox = Checkbox.builder(readCheckboxText, this.font).pos((width - readTextWidth) / 2, y + totalHeight - 50).maxWidth(readTextWidth).selected(!GeneralConfig.DISCLAIMER_SHOW.get()).build();
         addRenderableWidget(readCheckbox);
         addRenderableWidget(new Button.Builder(Component.translatable("gui.yes_steve_model.disclaimer.close"), b -> {
             if (readCheckbox.selected()) {
