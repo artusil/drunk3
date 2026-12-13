@@ -1,87 +1,139 @@
-
-Welcome to Gradle 8.14.2!
-
-Here are the highlights of this release:
- - Java 24 support
- - GraalVM Native Image toolchain selection
- - Enhancements to test reporting
- - Build Authoring improvements
-
-For more details see https://docs.gradle.org/8.14.2/release-notes.html
-
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-
-> Task :compileStubsJava FAILED
-/home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:3: error: package net.minecraft.world.entity.player does not exist
-import net.minecraft.world.entity.player.Player;
-                                        ^
-/home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:4: error: package net.minecraft.world.phys does not exist
-import net.minecraft.world.phys.Vec3;
-                               ^
-/home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:8: error: cannot find symbol
-    Vec3 onRender(Player entity, float delta, Vec3 original, Vec3 current);
+override render(GuiGraphics,int,int,float) in AbstractWidget
+      public void render(GuiGraphics graphics, int mouseX, int mouseY, float pPartialTick) {
                   ^
-  symbol:   class Player
-  location: interface PlayerOffsetHandler
-/home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:8: error: cannot find symbol
-    Vec3 onRender(Player entity, float delta, Vec3 original, Vec3 current);
+    overridden method is final
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ModelInfoButton.java:40: error: incomparable types: net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type and com.elfmcys.yesstevemodel.model.format.Type
+          if (info.getType() == Type.FOLDER) {
+                             ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ModelInfoButton.java:42: error: incomparable types: net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type and com.elfmcys.yesstevemodel.model.format.Type
+          } else if (info.getType() == Type.ZIP) {
+                                    ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/ModelManageScreen.java:94: error: incomparable types: net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type and com.elfmcys.yesstevemodel.model.format.Type
+                          if (info.getType() == Type.FOLDER && !value.equals(fileName)) {
+                                             ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/ModelManageScreen.java:98: error: incomparable types: net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type and com.elfmcys.yesstevemodel.model.format.Type
+                          if (info.getType() != Type.FOLDER && !value.equals(fileName.substring(0, fileName.length() - 4))) {
+                                             ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:44: error: incompatible types: Matrix4fStack cannot be converted to PoseStack
+                  PoseStack viewStack = RenderSystem.getModelViewStack();
+                                                                      ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:226: error: incompatible types: Matrix4fStack cannot be converted to PoseStack
+          PoseStack viewStack = RenderSystem.getModelViewStack();
+                                                              ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:303: error: incompatible types: Matrix4fStack cannot be converted to PoseStack
+          PoseStack viewStack = RenderSystem.getModelViewStack();
+                                                              ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/command/sub/ManageCommand.java:46: error: incompatible types: com.elfmcys.yesstevemodel.model.format.Type cannot be converted to net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type
+              RequestServerModelInfo.Info info = new RequestServerModelInfo.Info(dir.getName(), Type.FOLDER, FileUtils.sizeOf(dir));
+                                                                                                    ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/command/sub/ManageCommand.java:51: error: incompatible types: com.elfmcys.yesstevemodel.model.format.Type cannot be converted to net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type
+              RequestServerModelInfo.Info info = new RequestServerModelInfo.Info(zipFile.getName(), Type.ZIP, FileUtils.sizeOf(zipFile));
+                                                                                                        ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/command/sub/ManageCommand.java:56: error: incompatible types: com.elfmcys.yesstevemodel.model.format.Type cannot be converted to net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type
+              RequestServerModelInfo.Info info = new RequestServerModelInfo.Info(ysmFile.getName(), Type.YSM, FileUtils.sizeOf(ysmFile));
+                                                                                                        ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/RequestServerModelInfo.java:26: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to RequestServerModelInfo
+              RequestServerModelInfo.encode(buffer, message);
+                                            ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/RequestServerModelInfo.java:85: error: incompatible types: Type cannot be converted to Enum<?>
+          buf.writeEnum(info.type);
+                            ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/HandleFile.java:25: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to HandleFile
+              HandleFile.encode(buffer, message);
+                                ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/UploadFile.java:25: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to UploadFile
+              UploadFile.encode(buffer, message);
+                                ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/CompleteFeedback.java:20: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to CompleteFeedback
+              CompleteFeedback.encode(buffer, message);
+                                      ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/RequestSyncModel.java:20: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to RequestSyncModel
+              RequestSyncModel.encode(buffer, message);
+                                      ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SendModelFile.java:26: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SendModelFile
+              SendModelFile.encode(buffer, message);
+                                   ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/RequestLoadModel.java:29: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to RequestLoadModel
+              RequestLoadModel.encode(buffer, message);
+                                      ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SetStarModel.java:21: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SetStarModel
+              SetStarModel.encode(buffer, message);
+                                  ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SyncAuthModels.java:25: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SyncAuthModels
+              SyncAuthModels.encode(buffer, message);
+                                    ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/RefreshModelManage.java:24: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to RefreshModelManage
+              RefreshModelManage.encode(buffer, message);
+                                        ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SyncModelInfo.java:28: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SyncModelInfo
+              SyncModelInfo.encode(buffer, message);
+                                   ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SetModelAndTexture.java:22: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SetModelAndTexture
+              SetModelAndTexture.encode(buffer, message);
+                                        ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SyncStarModels.java:25: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SyncStarModels
+              SyncStarModels.encode(buffer, message);
+                                    ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SyncModelFiles.java:33: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SyncModelFiles
+              SyncModelFiles.encode(buffer, message);
+                                    ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SetPlayAnimation.java:21: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SetPlayAnimation
+              SetPlayAnimation.encode(buffer, message);
+                                      ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ConfigCheckBox.java:12: error: incompatible types: int cannot be converted to Component
+          super(pX, pY, 400, 20, Component.translatable("gui.yes_steve_model.config." + key), configSpec.get());
+                             ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/RenderFirstPlayerBackground.java:86: error: incompatible types: inference variable T has incompatible bounds
+                  if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))) {
+                                             ^
+      upper bounds: Boolean,Event
+      lower bounds: SpecialPlayerRenderEvent
+    where T is a type-variable:
+      T extends Event declared in method <T>post(T)
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:51: error: incompatible types: inference variable T has incompatible bounds
+              if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, this.animatable, ModelIdUtil.getModelIdFromMainId(this.animatable.getMainModel())))) {
+                                         ^
+      upper bounds: Boolean,Event
+      lower bounds: SpecialPlayerRenderEvent
+    where T is a type-variable:
+      T extends Event declared in method <T>post(T)
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:109: error: incompatible types: int cannot be converted to DisplaySlot
+              Objective objective = scoreboard.getDisplayObjective(2);
+                                                                   ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:111: error: incompatible types: String cannot be converted to ScoreHolder
+                  Score score = scoreboard.getOrCreatePlayerScore(player.getScoreboardName(), objective);
+                                                                                          ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/ReplacePlayerHandRenderEvent.java:68: error: incompatible types: inference variable T has incompatible bounds
+                  if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))) {
+                                             ^
+      upper bounds: Boolean,Event
+      lower bounds: SpecialPlayerRenderEvent
+    where T is a type-variable:
+      T extends Event declared in method <T>post(T)
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/ModelInfoCapability.java:9: error: cannot find symbol
+  public class ModelInfoCapability implements INBTSerializable<CompoundTag> {
                                               ^
-  symbol:   class Vec3
-  location: interface PlayerOffsetHandler
-/home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:8: error: cannot find symbol
-    Vec3 onRender(Player entity, float delta, Vec3 original, Vec3 current);
-                                                             ^
-  symbol:   class Vec3
-  location: interface PlayerOffsetHandler
-/home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:8: error: cannot find symbol
-    Vec3 onRender(Player entity, float delta, Vec3 original, Vec3 current);
-    ^
-  symbol:   class Vec3
-  location: interface PlayerOffsetHandler
-6 errors
-
-[Incubating] Problems report is available at: file:///home/runner/work/drunk3/drunk3/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':compileStubsJava'.
-> Compilation failed; see the compiler output below.
-  /home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:8: error: cannot find symbol
-      Vec3 onRender(Player entity, float delta, Vec3 original, Vec3 current);
-                    ^
-    symbol:   class Player
-    location: interface PlayerOffsetHandler
-  /home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:8: error: cannot find symbol
-      Vec3 onRender(Player entity, float delta, Vec3 original, Vec3 current);
-                                                ^
-    symbol:   class Vec3
-    location: interface PlayerOffsetHandler
-  /home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:8: error: cannot find symbol
-      Vec3 onRender(Player entity, float delta, Vec3 original, Vec3 current);
-                                                               ^
-    symbol:   class Vec3
-    location: interface PlayerOffsetHandler
-  /home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:8: error: cannot find symbol
-      Vec3 onRender(Player entity, float delta, Vec3 original, Vec3 current);
-      ^
-    symbol:   class Vec3
-    location: interface PlayerOffsetHandler
-  /home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:3: error: package net.minecraft.world.entity.player does not exist
-  import net.minecraft.world.entity.player.Player;
-                                          ^
-  /home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:4: error: package net.minecraft.world.phys does not exist
-  import net.minecraft.world.phys.Vec3;
-                                 ^
-  6 errors
+    symbol: class INBTSerializable
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/AuthModelsCapability.java:12: error: cannot find symbol
+  public class AuthModelsCapability implements INBTSerializable<ListTag> {
+                                               ^
+    symbol: class INBTSerializable
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/StarModelsCapability.java:12: error: cannot find symbol
+  public class StarModelsCapability implements INBTSerializable<ListTag> {
+                                               ^
+    symbol: class INBTSerializable
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/ReloadResourceEvent.java:23: error: package TextureStitchEvent does not exist
+      public static void onTextureStitchEventPost(TextureStitchEvent.Post event) {
+                                                                    ^
+  100 errors
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
 * Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compileStubsJava'.
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compileJava'.
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:130)
 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:293)
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:128)
@@ -112,36 +164,539 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compile
 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
+	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+	at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:46)
+	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
+	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
+	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
 Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
-/home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:8: error: cannot find symbol
-    Vec3 onRender(Player entity, float delta, Vec3 original, Vec3 current);
-                  ^
-  symbol:   class Player
-  location: interface PlayerOffsetHandler
-/home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:8: error: cannot find symbol
-    Vec3 onRender(Player entity, float delta, Vec3 original, Vec3 current);
-                                              ^
-  symbol:   class Vec3
-  location: interface PlayerOffsetHandler
-/home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:8: error: cannot find symbol
-    Vec3 onRender(Player entity, float delta, Vec3 original, Vec3 current);
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/RequestServerModelInfo.java:90: error: method readEnum in class FriendlyByteBuf cannot be applied to given types;
+        return new Info(buf.readUtf(), buf.readEnum(Type.class), buf.readLong());
+                                          ^
+  required: Class<T>
+  found:    Class<Type>
+  reason: inference variable T has incompatible bounds
+    equality constraints: Type
+    upper bounds: Enum<T>
+  where T is a type-variable:
+    T extends Enum<T> declared in method <T>readEnum(Class<T>)
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/PlayerModelScreen.java:107: error: method moveCursorToEnd in class EditBox cannot be applied to given types;
+        textField.moveCursorToEnd();
+                 ^
+  required: boolean
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/PlayerModelScreen.java:197: error: method renderBackground in class Screen cannot be applied to given types;
+        renderBackground(graphics);
+        ^
+  required: GuiGraphics,int,int,float
+  found:    GuiGraphics
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/PlayerModelScreen.java:213: error: method renderEntityInInventoryFollowsMouse in class InventoryScreen cannot be applied to given types;
+            InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 67, y + 190, 70, x + 67 - mouseX, y + 180 - 95 - mouseY, player);
+                           ^
+  required: GuiGraphics,int,int,int,int,int,float,float,float,LivingEntity
+  found:    GuiGraphics,int,int,int,int,int,LocalPlayer
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/PlayerModelScreen.java:324: error: method mouseScrolled in interface ContainerEventHandler cannot be applied to given types;
+        return super.mouseScrolled(mouseX, mouseY, delta);
+                    ^
+  required: double,double,double,double
+  found:    double,double,double
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/PlayerTextureScreen.java:158: error: method renderBackground in class Screen cannot be applied to given types;
+        renderBackground(graphics);
+        ^
+  required: GuiGraphics,int,int,float
+  found:    GuiGraphics
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/PlayerTextureScreen.java:225: error: method mouseScrolled in interface ContainerEventHandler cannot be applied to given types;
+        return super.mouseScrolled(mouseX, mouseY, delta);
+                    ^
+  required: double,double,double,double
+  found:    double,double,double
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/ConfigScreen.java:38: error: method renderBackground in class Screen cannot be applied to given types;
+        renderBackground(graphics);
+        ^
+  required: GuiGraphics,int,int,float
+  found:    GuiGraphics
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ConfigCheckBox.java:12: error: constructor Checkbox in class Checkbox cannot be applied to given types;
+        super(pX, pY, 400, 20, Component.translatable("gui.yes_steve_model.config." + key), configSpec.get());
+        ^
+  required: int,int,int,Component,Font,boolean,OnValueChange
+  found:    int,int,int,int,MutableComponent,Boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DebugAnimationScreen.java:171: error: method getUseDuration in class ItemStack cannot be applied to given types;
+            return useItem.getUseDuration();
+                          ^
+  required: LivingEntity
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/OpenModelFolderScreen.java:36: error: method renderBackground in class Screen cannot be applied to given types;
+        renderBackground(graphics);
+        ^
+  required: GuiGraphics,int,int,float
+  found:    GuiGraphics
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DisclaimerScreen.java:39: error: constructor Checkbox in class Checkbox cannot be applied to given types;
+        readCheckbox = new Checkbox((width - readTextWidth) / 2, y + totalHeight - 50, readTextWidth, 20, readCheckboxText, !GeneralConfig.DISCLAIMER_SHOW.get());
+                       ^
+  required: int,int,int,Component,Font,boolean,OnValueChange
+  found:    int,int,int,int,MutableComponent,boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DisclaimerScreen.java:54: error: method renderBackground in class Screen cannot be applied to given types;
+        renderBackground(graphics);
+        ^
+  required: GuiGraphics,int,int,float
+  found:    GuiGraphics
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/ModelManageScreen.java:127: error: method moveCursorToEnd in class EditBox cannot be applied to given types;
+            textField.moveCursorToEnd();
+                     ^
+  required: boolean
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/ModelManageScreen.java:256: error: method renderBackground in class Screen cannot be applied to given types;
+        renderBackground(graphics);
+        ^
+  required: GuiGraphics,int,int,float
+  found:    GuiGraphics
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DownloadScreen.java:32: error: method renderBackground in class Screen cannot be applied to given types;
+        renderBackground(graphics);
+        ^
+  required: GuiGraphics,int,int,float
+  found:    GuiGraphics
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:116: error: method renderNameTag in class EntityRenderer<T> cannot be applied to given types;
+        super.renderNameTag(entity, displayName, poseStack, buffer, packedLight);
+             ^
+  required: Entity,Component,PoseStack,MultiBufferSource,int,float
+  found:    Entity,Component,PoseStack,MultiBufferSource,int
+  reason: actual and formal argument lists differ in length
+  where T is a type-variable:
+    T extends Entity declared in class EntityRenderer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/YsmAttachments.java:14: error: no suitable method found for serializable(ModelInfoC[...]::new)
+            TYPES.register("model_info", () -> AttachmentType.serializable(ModelInfoCapability::new).copyOnDeath().build());
                                                              ^
-  symbol:   class Vec3
-  location: interface PlayerOffsetHandler
-/home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:8: error: cannot find symbol
-    Vec3 onRender(Player entity, float delta, Vec3 original, Vec3 current);
+    method AttachmentType.<S#1,T#1>serializable(Supplier<T#1>) is not applicable
+      (inference variable T#1 has incompatible bounds
+        upper bounds: INBTSerializable<S#1>
+        lower bounds: ModelInfoCapability)
+    method AttachmentType.<S#2,T#2>serializable(Function<IAttachmentHolder,T#2>) is not applicable
+      (cannot infer type-variable(s) S#2,T#2
+        (argument mismatch; invalid constructor reference
+          constructor ModelInfoCapability in class ModelInfoCapability cannot be applied to given types
+            required: no arguments
+            found:    IAttachmentHolder
+            reason: actual and formal argument lists differ in length))
+  where S#1,T#1,S#2,T#2 are type-variables:
+    S#1 extends Tag declared in method <S#1,T#1>serializable(Supplier<T#1>)
+    T#1 extends INBTSerializable<S#1> declared in method <S#1,T#1>serializable(Supplier<T#1>)
+    S#2 extends Tag declared in method <S#2,T#2>serializable(Function<IAttachmentHolder,T#2>)
+    T#2 extends INBTSerializable<S#2> declared in method <S#2,T#2>serializable(Function<IAttachmentHolder,T#2>)
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/YsmAttachments.java:17: error: no suitable method found for serializable(AuthModels[...]::new)
+            TYPES.register("auth_models", () -> AttachmentType.serializable(AuthModelsCapability::new).copyOnDeath().build());
+                                                              ^
+    method AttachmentType.<S#1,T#1>serializable(Supplier<T#1>) is not applicable
+      (inference variable T#1 has incompatible bounds
+        upper bounds: INBTSerializable<S#1>
+        lower bounds: AuthModelsCapability)
+    method AttachmentType.<S#2,T#2>serializable(Function<IAttachmentHolder,T#2>) is not applicable
+      (cannot infer type-variable(s) S#2,T#2
+        (argument mismatch; invalid constructor reference
+          constructor AuthModelsCapability in class AuthModelsCapability cannot be applied to given types
+            required: no arguments
+            found:    IAttachmentHolder
+            reason: actual and formal argument lists differ in length))
+  where S#1,T#1,S#2,T#2 are type-variables:
+    S#1 extends Tag declared in method <S#1,T#1>serializable(Supplier<T#1>)
+    T#1 extends INBTSerializable<S#1> declared in method <S#1,T#1>serializable(Supplier<T#1>)
+    S#2 extends Tag declared in method <S#2,T#2>serializable(Function<IAttachmentHolder,T#2>)
+    T#2 extends INBTSerializable<S#2> declared in method <S#2,T#2>serializable(Function<IAttachmentHolder,T#2>)
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/YsmAttachments.java:20: error: no suitable method found for serializable(StarModels[...]::new)
+            TYPES.register("star_models", () -> AttachmentType.serializable(StarModelsCapability::new).copyOnDeath().build());
+                                                              ^
+    method AttachmentType.<S#1,T#1>serializable(Supplier<T#1>) is not applicable
+      (inference variable T#1 has incompatible bounds
+        upper bounds: INBTSerializable<S#1>
+        lower bounds: StarModelsCapability)
+    method AttachmentType.<S#2,T#2>serializable(Function<IAttachmentHolder,T#2>) is not applicable
+      (cannot infer type-variable(s) S#2,T#2
+        (argument mismatch; invalid constructor reference
+          constructor StarModelsCapability in class StarModelsCapability cannot be applied to given types
+            required: no arguments
+            found:    IAttachmentHolder
+            reason: actual and formal argument lists differ in length))
+  where S#1,T#1,S#2,T#2 are type-variables:
+    S#1 extends Tag declared in method <S#1,T#1>serializable(Supplier<T#1>)
+    T#1 extends INBTSerializable<S#1> declared in method <S#1,T#1>serializable(Supplier<T#1>)
+    S#2 extends Tag declared in method <S#2,T#2>serializable(Function<IAttachmentHolder,T#2>)
+    T#2 extends INBTSerializable<S#2> declared in method <S#2,T#2>serializable(Function<IAttachmentHolder,T#2>)
+Note: Recompile with -Xlint:deprecation for details.
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/event/CommandRegistry.java:22: error: wrong number of type arguments; required 2
+    public static final DeferredHolder<SingletonArgumentInfo<ModelsArgument>> MODELS_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("models", () ->
+                                      ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/event/CommandRegistry.java:24: error: wrong number of type arguments; required 2
+    public static final DeferredHolder<SingletonArgumentInfo<AnimationArgument>> ANIMATIONS_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("animations", () ->
+                                      ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/event/CommandRegistry.java:26: error: wrong number of type arguments; required 2
+    public static final DeferredHolder<SingletonArgumentInfo<TexturesArgument>> TEXTURES_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("textures", () ->
+                                      ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/ModelInfoCapability.java:6: error: cannot find symbol
+import net.minecraft.nbt.INBTSerializable;
+                        ^
+  symbol:   class INBTSerializable
+  location: package net.minecraft.nbt
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/AuthModelsCapability.java:4: error: cannot find symbol
+import net.minecraft.nbt.INBTSerializable;
+                        ^
+  symbol:   class INBTSerializable
+  location: package net.minecraft.nbt
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/StarModelsCapability.java:4: error: cannot find symbol
+import net.minecraft.nbt.INBTSerializable;
+                        ^
+  symbol:   class INBTSerializable
+  location: package net.minecraft.nbt
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:169: error: cannot find symbol
+        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(Blocks.GRASS.defaultBlockState(), poseStack, bufferSource, 0xf000f0, OverlayTexture.NO_OVERLAY);
+                                                                           ^
+  symbol:   variable GRASS
+  location: class Blocks
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/entity/CustomPlayerEntity.java:62: error: cannot find symbol
+            if (slot.getType() == EquipmentSlot.Type.ARMOR) {
+                                                    ^
+  symbol:   variable ARMOR
+  location: class Type
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/event/CommandRegistry.java:21: error: cannot find symbol
+    public static final DeferredRegister<ArgumentTypeInfo<?, ?>> COMMAND_ARGUMENT_TYPES = DeferredRegister.create(Registries.COMMAND_ARGUMENT_TYPES, YesSteveModel.MOD_ID);
+                                                                                                                            ^
+  symbol:   variable COMMAND_ARGUMENT_TYPES
+  location: class Registries
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DebugAnimationScreen.java:44: error: cannot find symbol
+        if (mc.options.renderDebug) {
+                      ^
+  symbol:   variable renderDebug
+  location: variable options of type Options
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use or override a deprecated API.
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/PlayerModelScreen.java:315: error: method does not override or implement a method from a supertype
+    @Override
     ^
-  symbol:   class Vec3
-  location: interface PlayerOffsetHandler
-/home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:3: error: package net.minecraft.world.entity.player does not exist
-import net.minecraft.world.entity.player.Player;
-                                        ^
-/home/runner/work/drunk3/drunk3/src-stubs/dev/tr7zw/firstperson/api/PlayerOffsetHandler.java:4: error: package net.minecraft.world.phys does not exist
-import net.minecraft.world.phys.Vec3;
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/PlayerTextureScreen.java:207: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:101: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+Note: Some input files use unchecked or unsafe operations.
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/YesModelUtils.java:46: error: cannot find symbol
+        if (!ResourceLocation.isValidResourceLocation(fileName)) {
+                             ^
+  symbol:   method isValidResourceLocation(String)
+  location: class ResourceLocation
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/YesModelUtils.java:130: error: cannot find symbol
+        if (!ResourceLocation.isValidResourceLocation(dirName)) {
+                             ^
+  symbol:   method isValidResourceLocation(String)
+  location: class ResourceLocation
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:195: error: cannot find symbol
+        dispatcher.render(entity, 0, -entity.getPassengersRidingOffset() - player.getMyRidingOffset(), 0, 0, 1.0f, poseStack, bufferSource, 0xf000f0);
+                                            ^
+  symbol:   method getPassengersRidingOffset()
+  location: variable entity of type Entity
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:195: error: cannot find symbol
+        dispatcher.render(entity, 0, -entity.getPassengersRidingOffset() - player.getMyRidingOffset(), 0, 0, 1.0f, poseStack, bufferSource, 0xf000f0);
+                                                                                 ^
+  symbol:   method getMyRidingOffset()
+  location: variable player of type LocalPlayer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/geckolib3/geo/GeoReplacedEntityRenderer.java:111: error: cannot find symbol
+        buffer.vertex(positionMatrix, x - xOffset, y + yOffset, z + zOffset).color(red, green, blue, 1).uv2(packedLight).endVertex();
+              ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type VertexConsumer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/geckolib3/geo/GeoReplacedEntityRenderer.java:112: error: cannot find symbol
+        buffer.vertex(positionMatrix, x + xOffset, y + width - yOffset, z - zOffset).color(red, green, blue, 1).uv2(packedLight).endVertex();
+              ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type VertexConsumer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/geckolib3/geo/IGeoRenderer.java:140: error: cannot find symbol
+            buffer.vertex(vector4f.x(), vector4f.y(), vector4f.z(), red, green, blue, alpha, vertex.textureU,
+                  ^
+  symbol:   method vertex(float,float,float,float,float,float,float,float,float,int,int,float,float,float)
+  location: variable buffer of type VertexConsumer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/geckolib3/model/AnimatedGeoModel.java:51: error: cannot find symbol
+            manager.startTick = currentTick + mc.getFrameTime();
+                                                ^
+  symbol:   method getFrameTime()
+  location: variable mc of type Minecraft
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/geckolib3/model/AnimatedGeoModel.java:56: error: cannot find symbol
+                manager.tick = currentTick + mc.getFrameTime();
+                                               ^
+  symbol:   method getFrameTime()
+  location: variable mc of type Minecraft
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/command/sub/ModelCommand.java:153: error: cannot find symbol
+            if (!ResourceLocation.isValidResourceLocation(dirName)) {
+                                 ^
+  symbol:   method isValidResourceLocation(String)
+  location: class ResourceLocation
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/command/sub/ModelCommand.java:172: error: cannot find symbol
+                    if (!ResourceLocation.isValidResourceLocation(name)) {
+                                         ^
+  symbol:   method isValidResourceLocation(String)
+  location: class ResourceLocation
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/model/format/FolderFormat.java:32: error: cannot find symbol
+            if (!ResourceLocation.isValidResourceLocation(dirName)) {
+                                 ^
+  symbol:   method isValidResourceLocation(String)
+  location: class ResourceLocation
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/model/format/YsmFormat.java:30: error: cannot find symbol
+            if (!ResourceLocation.isValidResourceLocation(modelId)) {
+                                 ^
+  symbol:   method isValidResourceLocation(String)
+  location: class ResourceLocation
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/model/format/ZipFormat.java:35: error: cannot find symbol
+            if (!ResourceLocation.isValidResourceLocation(modelId)) {
+                                 ^
+  symbol:   method isValidResourceLocation(String)
+  location: class ResourceLocation
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/geckolib3/geo/GeoEntityRenderer.java:97: error: cannot find symbol
+        buffer.vertex(positionMatrix, x - xOffset, y + yOffset, z + zOffset).color(red, green, blue, 1).uv2(packedLight).endVertex();
+              ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type VertexConsumer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/geckolib3/geo/GeoEntityRenderer.java:98: error: cannot find symbol
+        buffer.vertex(positionMatrix, x + xOffset, y + width - yOffset, z - zOffset).color(red, green, blue, 1).uv2(packedLight).endVertex();
+              ^
+  symbol:   method vertex(Matrix4f,float,float,float)
+  location: variable buffer of type VertexConsumer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/AnimationRouletteScreen.java:110: error: cannot find symbol
+        BufferBuilder bufferbuilder = tesselator.getBuilder();
+                                                ^
+  symbol:   method getBuilder()
+  location: variable tesselator of type Tesselator
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/AnimationRouletteScreen.java:111: error: cannot find symbol
+        bufferbuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+                     ^
+  symbol:   method begin(Mode,VertexFormat)
+  location: variable bufferbuilder of type BufferBuilder
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/AnimationRouletteScreen.java:137: error: cannot find symbol
+        tesselator.end();
+                  ^
+  symbol:   method end()
+  location: variable tesselator of type Tesselator
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/AnimationRouletteScreen.java:146: error: cannot find symbol
+        builder.vertex(matrix4f, x + rOut * Mth.cos(startDeg), y + rOut * Mth.sin(startDeg), 0).color(red, green, blue, alpha).endVertex();
+               ^
+  symbol:   method vertex(Matrix4f,float,float,int)
+  location: variable builder of type BufferBuilder
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/AnimationRouletteScreen.java:147: error: cannot find symbol
+        builder.vertex(matrix4f, x + rIn * Mth.cos(startDeg), y + rIn * Mth.sin(startDeg), 0).color(red, green, blue, alpha).endVertex();
+               ^
+  symbol:   method vertex(Matrix4f,float,float,int)
+  location: variable builder of type BufferBuilder
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/AnimationRouletteScreen.java:148: error: cannot find symbol
+        builder.vertex(matrix4f, x + rIn * Mth.cos(endDeg), y + rIn * Mth.sin(endDeg), 0).color(red, green, blue, alpha).endVertex();
+               ^
+  symbol:   method vertex(Matrix4f,float,float,int)
+  location: variable builder of type BufferBuilder
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/AnimationRouletteScreen.java:149: error: cannot find symbol
+        builder.vertex(matrix4f, x + rOut * Mth.cos(endDeg), y + rOut * Mth.sin(endDeg), 0).color(red, green, blue, alpha).endVertex();
+               ^
+  symbol:   method vertex(Matrix4f,float,float,int)
+  location: variable builder of type BufferBuilder
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/PlayerModelScreen.java:256: error: cannot find symbol
+        this.textField.tick();
+                      ^
+  symbol:   method tick()
+  location: variable textField of type EditBox
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DebugAnimationScreen.java:151: error: cannot find symbol
+            return clientPlayer.isCapeLoaded() && !player.isInvisible() && clientPlayer.isModelPartShown(PlayerModelPart.CAPE) && clientPlayer.getCloakTextureLocation() != null;
                                ^
-6 errors
+  symbol:   method isCapeLoaded()
+  location: variable clientPlayer of type AbstractClientPlayer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DebugAnimationScreen.java:151: error: cannot find symbol
+            return clientPlayer.isCapeLoaded() && !player.isInvisible() && clientPlayer.isModelPartShown(PlayerModelPart.CAPE) && clientPlayer.getCloakTextureLocation() != null;
+                                                                                                                                              ^
+  symbol:   method getCloakTextureLocation()
+  location: variable clientPlayer of type AbstractClientPlayer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/ModelManageScreen.java:318: error: cannot find symbol
+            this.textField.tick();
+                          ^
+  symbol:   method tick()
+  location: variable textField of type EditBox
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:112: error: cannot find symbol
+                super.renderNameTag(player, (Component.literal(Integer.toString(score.getScore()))).append(" ").append(objective.getDisplayName()), poseStack, buffer, packedLight);
+                                                                                     ^
+  symbol:   method getScore()
+  location: variable score of type Score
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/VanillaPlayerRenderEvent.java:34: error: cannot find symbol
+            Map<MinecraftProfileTexture.Type, MinecraftProfileTexture> map = minecraft.getSkinManager().getInsecureSkinInformation(clientPlayer.getGameProfile());
+                                                                                                       ^
+  symbol:   method getInsecureSkinInformation(GameProfile)
+  location: class SkinManager
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/VanillaPlayerRenderEvent.java:36: error: cannot find symbol
+                location = minecraft.getSkinManager().registerTexture(map.get(MinecraftProfileTexture.Type.SKIN), MinecraftProfileTexture.Type.SKIN);
+                                                     ^
+  symbol:   method registerTexture(MinecraftProfileTexture,Type)
+  location: class SkinManager
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ModelInfoButton.java:25: error: render(GuiGraphics,int,int,float) in ModelInfoButton cannot override render(GuiGraphics,int,int,float) in AbstractWidget
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float pPartialTick) {
+                ^
+  overridden method is final
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ModelInfoButton.java:40: error: incomparable types: net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type and com.elfmcys.yesstevemodel.model.format.Type
+        if (info.getType() == Type.FOLDER) {
+                           ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ModelInfoButton.java:42: error: incomparable types: net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type and com.elfmcys.yesstevemodel.model.format.Type
+        } else if (info.getType() == Type.ZIP) {
+                                  ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/ModelManageScreen.java:94: error: incomparable types: net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type and com.elfmcys.yesstevemodel.model.format.Type
+                        if (info.getType() == Type.FOLDER && !value.equals(fileName)) {
+                                           ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/ModelManageScreen.java:98: error: incomparable types: net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type and com.elfmcys.yesstevemodel.model.format.Type
+                        if (info.getType() != Type.FOLDER && !value.equals(fileName.substring(0, fileName.length() - 4))) {
+                                           ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:44: error: incompatible types: Matrix4fStack cannot be converted to PoseStack
+                PoseStack viewStack = RenderSystem.getModelViewStack();
+                                                                    ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:226: error: incompatible types: Matrix4fStack cannot be converted to PoseStack
+        PoseStack viewStack = RenderSystem.getModelViewStack();
+                                                            ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:303: error: incompatible types: Matrix4fStack cannot be converted to PoseStack
+        PoseStack viewStack = RenderSystem.getModelViewStack();
+                                                            ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/command/sub/ManageCommand.java:46: error: incompatible types: com.elfmcys.yesstevemodel.model.format.Type cannot be converted to net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type
+            RequestServerModelInfo.Info info = new RequestServerModelInfo.Info(dir.getName(), Type.FOLDER, FileUtils.sizeOf(dir));
+                                                                                                  ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/command/sub/ManageCommand.java:51: error: incompatible types: com.elfmcys.yesstevemodel.model.format.Type cannot be converted to net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type
+            RequestServerModelInfo.Info info = new RequestServerModelInfo.Info(zipFile.getName(), Type.ZIP, FileUtils.sizeOf(zipFile));
+                                                                                                      ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/command/sub/ManageCommand.java:56: error: incompatible types: com.elfmcys.yesstevemodel.model.format.Type cannot be converted to net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type
+            RequestServerModelInfo.Info info = new RequestServerModelInfo.Info(ysmFile.getName(), Type.YSM, FileUtils.sizeOf(ysmFile));
+                                                                                                      ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/RequestServerModelInfo.java:26: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to RequestServerModelInfo
+            RequestServerModelInfo.encode(buffer, message);
+                                          ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/RequestServerModelInfo.java:85: error: incompatible types: Type cannot be converted to Enum<?>
+        buf.writeEnum(info.type);
+                          ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/HandleFile.java:25: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to HandleFile
+            HandleFile.encode(buffer, message);
+                              ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/UploadFile.java:25: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to UploadFile
+            UploadFile.encode(buffer, message);
+                              ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/CompleteFeedback.java:20: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to CompleteFeedback
+            CompleteFeedback.encode(buffer, message);
+                                    ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/RequestSyncModel.java:20: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to RequestSyncModel
+            RequestSyncModel.encode(buffer, message);
+                                    ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SendModelFile.java:26: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SendModelFile
+            SendModelFile.encode(buffer, message);
+                                 ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/RequestLoadModel.java:29: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to RequestLoadModel
+            RequestLoadModel.encode(buffer, message);
+                                    ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SetStarModel.java:21: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SetStarModel
+            SetStarModel.encode(buffer, message);
+                                ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SyncAuthModels.java:25: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SyncAuthModels
+            SyncAuthModels.encode(buffer, message);
+                                  ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/RefreshModelManage.java:24: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to RefreshModelManage
+            RefreshModelManage.encode(buffer, message);
+                                      ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SyncModelInfo.java:28: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SyncModelInfo
+            SyncModelInfo.encode(buffer, message);
+                                 ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SetModelAndTexture.java:22: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SetModelAndTexture
+            SetModelAndTexture.encode(buffer, message);
+                                      ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SyncStarModels.java:25: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SyncStarModels
+            SyncStarModels.encode(buffer, message);
+                                  ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SyncModelFiles.java:33: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SyncModelFiles
+            SyncModelFiles.encode(buffer, message);
+                                  ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/network/message/SetPlayAnimation.java:21: error: incompatible types: RegistryFriendlyByteBuf cannot be converted to SetPlayAnimation
+            SetPlayAnimation.encode(buffer, message);
+                                    ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ConfigCheckBox.java:12: error: incompatible types: int cannot be converted to Component
+        super(pX, pY, 400, 20, Component.translatable("gui.yes_steve_model.config." + key), configSpec.get());
+                           ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/RenderFirstPlayerBackground.java:86: error: incompatible types: inference variable T has incompatible bounds
+                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))) {
+                                           ^
+    upper bounds: Boolean,Event
+    lower bounds: SpecialPlayerRenderEvent
+  where T is a type-variable:
+    T extends Event declared in method <T>post(T)
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:51: error: incompatible types: inference variable T has incompatible bounds
+            if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, this.animatable, ModelIdUtil.getModelIdFromMainId(this.animatable.getMainModel())))) {
+                                       ^
+    upper bounds: Boolean,Event
+    lower bounds: SpecialPlayerRenderEvent
+  where T is a type-variable:
+    T extends Event declared in method <T>post(T)
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:109: error: incompatible types: int cannot be converted to DisplaySlot
+            Objective objective = scoreboard.getDisplayObjective(2);
+                                                                 ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:111: error: incompatible types: String cannot be converted to ScoreHolder
+                Score score = scoreboard.getOrCreatePlayerScore(player.getScoreboardName(), objective);
+                                                                                        ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/ReplacePlayerHandRenderEvent.java:68: error: incompatible types: inference variable T has incompatible bounds
+                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))) {
+                                           ^
+    upper bounds: Boolean,Event
+    lower bounds: SpecialPlayerRenderEvent
+  where T is a type-variable:
+    T extends Event declared in method <T>post(T)
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/ModelInfoCapability.java:9: error: cannot find symbol
+public class ModelInfoCapability implements INBTSerializable<CompoundTag> {
+                                            ^
+  symbol: class INBTSerializable
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/AuthModelsCapability.java:12: error: cannot find symbol
+public class AuthModelsCapability implements INBTSerializable<ListTag> {
+                                             ^
+  symbol: class INBTSerializable
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/StarModelsCapability.java:12: error: cannot find symbol
+public class StarModelsCapability implements INBTSerializable<ListTag> {
+                                             ^
+  symbol: class INBTSerializable
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/ReloadResourceEvent.java:23: error: package TextureStitchEvent does not exist
+    public static void onTextureStitchEventPost(TextureStitchEvent.Post event) {
+                                                                  ^
+100 errors
 	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:89)
 	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:50)
 	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.delegateAndHandleErrors(NormalizingJavaCompiler.java:98)
@@ -290,10 +845,39 @@ import net.minecraft.world.phys.Vec3;
 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
+	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+	at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:46)
+	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
+	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
+	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
 
 
-BUILD FAILED in 17s
-1 actionable task: 1 executed
+BUILD FAILED in 2m 41s
+28 actionable tasks: 28 executed
 BUILD_FAILED
