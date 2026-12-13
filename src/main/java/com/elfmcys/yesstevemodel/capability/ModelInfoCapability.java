@@ -3,7 +3,7 @@ package com.elfmcys.yesstevemodel.capability;
 import com.elfmcys.yesstevemodel.YesSteveModel;
 import com.elfmcys.yesstevemodel.config.GeneralConfig;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.INBTSerializable;
+import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.minecraft.resources.ResourceLocation;
 
 public class ModelInfoCapability implements INBTSerializable<CompoundTag> {

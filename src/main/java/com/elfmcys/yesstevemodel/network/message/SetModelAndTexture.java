@@ -19,7 +19,7 @@ public class SetModelAndTexture implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, SetModelAndTexture> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, SetModelAndTexture message) {
-            SetModelAndTexture.encode(buffer, message);
+            SetModelAndTexture.encode(message, buffer);
         }
 
         @Override

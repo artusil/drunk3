@@ -124,7 +124,7 @@ public class ModelManageScreen extends Screen {
             textField = new EditBox(getMinecraft().font, x + 270, y + 51, 145, 14, Component.literal("YSM Rename Box"));
             textField.setTextColor(0xF3EFE0);
             textField.setMaxLength(24);
-            textField.moveCursorToEnd();
+            textField.moveCursorToEnd(false);
             this.addWidget(this.textField);
         }
     }
@@ -253,7 +253,7 @@ public class ModelManageScreen extends Screen {
     @Override
     @Keep
     public void render(GuiGraphics graphics, int pMouseX, int pMouseY, float pPartialTick) {
-        renderBackground(graphics);
+        renderBackground(graphics, pMouseX, pMouseY, pPartialTick);
         graphics.fillGradient(x, y, x + 260, y + 235, 0xff_222222, 0xff_222222);
         graphics.fillGradient(x + 265, y, x + 420, y + 235, 0xff_222222, 0xff_222222);
         graphics.fillGradient(x + 270, y + 5, x + 415, y + 23, 0xff_434242, 0xff_434242);
@@ -314,9 +314,6 @@ public class ModelManageScreen extends Screen {
     @Override
     @Keep
     public void tick() {
-        if (textField != null) {
-            this.textField.tick();
-        }
     }
 
     public enum Action {

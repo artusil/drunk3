@@ -22,7 +22,7 @@ public class UploadFile implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, UploadFile> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, UploadFile message) {
-            UploadFile.encode(buffer, message);
+            UploadFile.encode(message, buffer);
         }
 
         @Override

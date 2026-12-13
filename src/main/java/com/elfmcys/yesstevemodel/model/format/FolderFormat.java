@@ -29,7 +29,7 @@ public final class FolderFormat {
         Collection<File> dirs = FileUtils.listFiles(rootPath.toFile(), DirectoryFileFilter.INSTANCE, null);
         for (File dir : dirs) {
             String dirName = dir.getName();
-            if (!ResourceLocation.isValidResourceLocation(dirName)) {
+            if (!(ResourceLocation.tryParse(dirName) != null)) {
                 continue;
             }
             boolean noMainModelFile = true;

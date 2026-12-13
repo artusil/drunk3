@@ -18,7 +18,7 @@ public class SetStarModel implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, SetStarModel> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, SetStarModel message) {
-            SetStarModel.encode(buffer, message);
+            SetStarModel.encode(message, buffer);
         }
 
         @Override

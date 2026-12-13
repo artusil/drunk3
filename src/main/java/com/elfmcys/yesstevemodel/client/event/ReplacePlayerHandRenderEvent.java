@@ -65,7 +65,7 @@ public class ReplacePlayerHandRenderEvent {
 
             if (animatable instanceof CustomPlayerEntity customPlayer) {
                 customPlayer.setTexture(cap.getSelectTexture());
-                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))) {
+                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
                     return;
                 }
                 buffer = multiBufferSource.getBuffer(RenderType.entityTranslucent(customPlayer.getTexture()));

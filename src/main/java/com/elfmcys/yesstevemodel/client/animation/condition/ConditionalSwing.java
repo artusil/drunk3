@@ -24,10 +24,10 @@ public class ConditionalSwing {
             return;
         }
         String substring = name.substring(PRE_SIZE);
-        if (name.startsWith(ID_PRE) && ResourceLocation.isValidResourceLocation(substring)) {
+        if (name.startsWith(ID_PRE) && (ResourceLocation.tryParse(substring) != null)) {
             idTest.add(ResourceLocation.parse(name.substring(PRE_SIZE)));
         }
-        if (name.startsWith(TAG_PRE) && ResourceLocation.isValidResourceLocation(substring)) {
+        if (name.startsWith(TAG_PRE) && (ResourceLocation.tryParse(substring) != null)) {
             TagKey<Item> tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(substring));
             tagTest.add(tagKey);
         }

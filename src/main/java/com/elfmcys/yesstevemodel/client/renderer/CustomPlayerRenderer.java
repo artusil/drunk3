@@ -23,11 +23,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.scores.Objective;
-import net.minecraft.world.scores.Score;
 import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.world.scores.Team;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.scores.DisplaySlot;
+import net.minecraft.world.scores.ScoreAccess;
+import net.minecraft.world.scores.ScoreHolder;
 
 public class CustomPlayerRenderer extends GeoReplacedEntityRenderer<CustomPlayerEntity> {
     private GeoModel geoModel;
@@ -48,7 +50,7 @@ public class CustomPlayerRenderer extends GeoReplacedEntityRenderer<CustomPlayer
                 this.animatable.setMainModel(ModelIdUtil.getMainId(cap.getModelId()));
                 this.animatable.setTexture(cap.getSelectTexture());
             });
-            if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, this.animatable, ModelIdUtil.getModelIdFromMainId(this.animatable.getMainModel())))) {
+            if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, this.animatable, ModelIdUtil.getModelIdFromMainId(this.animatable.getMainModel())))).isCanceled() {
                 return;
             }
         }
@@ -101,19 +103,19 @@ public class CustomPlayerRenderer extends GeoReplacedEntityRenderer<CustomPlayer
     @Override
     @Keep
     @SuppressWarnings("all")
-    protected void renderNameTag(Entity entity, Component displayName, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+    protected void renderNameTag(Entity entity, Component displayName, PoseStack poseStack, MultiBufferSource buffer, int packedLight, float heightOffset) {
         double distance = this.entityRenderDispatcher.distanceToSqr(entity);
         poseStack.pushPose();
         if (distance < 100 && entity instanceof Player player) {
             Scoreboard scoreboard = player.getScoreboard();
-            Objective objective = scoreboard.getDisplayObjective(2);
+            Objective objective = scoreboard.getDisplayObjective(DisplaySlot.BELOW_NAME);
             if (objective != null) {
-                Score score = scoreboard.getOrCreatePlayerScore(player.getScoreboardName(), objective);
-                super.renderNameTag(player, (Component.literal(Integer.toString(score.getScore()))).append(" ").append(objective.getDisplayName()), poseStack, buffer, packedLight);
+                ScoreAccess score = scoreboard.getOrCreatePlayerScore(ScoreHolder.forNameOnly(player.getScoreboardName()), objective);
+                super.renderNameTag(player, (Component.literal(Integer.toString(score.get()))).append(" ").append(objective.getDisplayName()), poseStack, buffer, packedLight, 0.0F);
                 poseStack.translate(0, 9.0 * 1.15 * 0.025, 0);
             }
         }
-        super.renderNameTag(entity, displayName, poseStack, buffer, packedLight);
+        super.renderNameTag(entity, displayName, poseStack, buffer, packedLight, heightOffset);
         poseStack.popPose();
     }
 

@@ -104,7 +104,7 @@ public class PlayerModelScreen extends Screen {
         textField.setValue(perText);
         textField.setTextColor(0xF3EFE0);
         textField.setFocused(focus);
-        textField.moveCursorToEnd();
+        textField.moveCursorToEnd(false);
         this.addWidget(this.textField);
 
         addRenderableWidget(new TextureCountButton(x + 5, y + 5));
@@ -194,7 +194,7 @@ public class PlayerModelScreen extends Screen {
     @Keep
     @SuppressWarnings("all")
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        renderBackground(graphics);
+        renderBackground(graphics, mouseX, mouseY, partialTicks);
 
         graphics.fillGradient(x, y, x + 135, y + 235, 0xff_222222, 0xff_222222);
         graphics.fillGradient(x + 138, y, x + 420, y + 235, 0xff_222222, 0xff_222222);
@@ -210,7 +210,7 @@ public class PlayerModelScreen extends Screen {
             int scissorW = (int) (125 * scale);
             int scissorH = (int) (171 * scale);
             RenderSystem.enableScissor(scissorX, scissorY, scissorW, scissorH);
-            InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 67, y + 190, 70, x + 67 - mouseX, y + 180 - 95 - mouseY, player);
+            InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + 67 - 35, y + 190 - 70, x + 67 + 35, y + 190, 70, 0.0625F, mouseX, mouseY, player);
             RenderSystem.disableScissor();
 
             YsmCaps.modelInfo(player).ifPresent(cap -> {
@@ -253,7 +253,6 @@ public class PlayerModelScreen extends Screen {
     @Override
     @Keep
     public void tick() {
-        this.textField.tick();
     }
 
     @Override
@@ -314,14 +313,14 @@ public class PlayerModelScreen extends Screen {
 
     @Override
     @Keep
-    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (minecraft == null) {
             return false;
         }
-        if (delta != 0 && inRange(mouseX, mouseY)) {
-            return scrollPage(delta);
+        if (scrollY != 0 && inRange(mouseX, mouseY)) {
+            return scrollPage(scrollY);
         }
-        return super.mouseScrolled(mouseX, mouseY, delta);
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     private boolean inRange(double mouseX, double mouseY) {

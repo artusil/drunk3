@@ -17,7 +17,7 @@ public class RequestSyncModel implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, RequestSyncModel> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, RequestSyncModel message) {
-            RequestSyncModel.encode(buffer, message);
+            RequestSyncModel.encode(message, buffer);
         }
 
         @Override

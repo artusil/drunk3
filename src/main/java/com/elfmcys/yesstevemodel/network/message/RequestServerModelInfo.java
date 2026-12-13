@@ -23,7 +23,7 @@ public class RequestServerModelInfo implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, RequestServerModelInfo> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, RequestServerModelInfo message) {
-            RequestServerModelInfo.encode(buffer, message);
+            RequestServerModelInfo.encode(message, buffer);
         }
 
         @Override
@@ -87,15 +87,15 @@ public class RequestServerModelInfo implements CustomPacketPayload {
     }
 
     private static Info bufferToInfo(FriendlyByteBuf buf) {
-        return new Info(buf.readUtf(), buf.readEnum(Type.class), buf.readLong());
+        return new Info(buf.readUtf(), buf.readEnum(com.elfmcys.yesstevemodel.model.format.Type.class), buf.readLong());
     }
 
     public static class Info {
         private String fileName;
-        private Type type;
+        private com.elfmcys.yesstevemodel.model.format.Type type;
         private long size;
 
-        public Info(String fileName, Type type, long size) {
+        public Info(String fileName, com.elfmcys.yesstevemodel.model.format.Type type, long size) {
             this.fileName = fileName;
             this.type = type;
             this.size = size;
@@ -109,11 +109,11 @@ public class RequestServerModelInfo implements CustomPacketPayload {
             this.fileName = fileName;
         }
 
-        public Type getType() {
+        public com.elfmcys.yesstevemodel.model.format.Type getType() {
             return type;
         }
 
-        public void setType(Type type) {
+        public void setType(com.elfmcys.yesstevemodel.model.format.Type type) {
             this.type = type;
         }
 

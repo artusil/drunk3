@@ -30,7 +30,7 @@ public class SyncModelFiles implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncModelFiles> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, SyncModelFiles message) {
-            SyncModelFiles.encode(buffer, message);
+            SyncModelFiles.encode(message, buffer);
         }
 
         @Override

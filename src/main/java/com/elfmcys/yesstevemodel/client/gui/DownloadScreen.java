@@ -29,7 +29,7 @@ public class DownloadScreen extends Screen {
     @Override
     @Keep
     public void render(GuiGraphics graphics, int pMouseX, int pMouseY, float pPartialTick) {
-        renderBackground(graphics);
+        renderBackground(graphics, pMouseX, pMouseY, pPartialTick);
         graphics.drawCenteredString(font, "Coming Soooooooooooooooooooooooooon™", width / 2, height / 2 - 5, ChatFormatting.DARK_RED.getColor());
         super.render(graphics, pMouseX, pMouseY, pPartialTick);
     }

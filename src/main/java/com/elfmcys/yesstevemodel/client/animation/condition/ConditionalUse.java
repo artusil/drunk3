@@ -44,10 +44,10 @@ public class ConditionalUse {
             return;
         }
         String substring = name.substring(preSize);
-        if (name.startsWith(idPre) && ResourceLocation.isValidResourceLocation(substring)) {
+        if (name.startsWith(idPre) && (ResourceLocation.tryParse(substring) != null)) {
             idTest.add(ResourceLocation.parse(substring));
         }
-        if (name.startsWith(tagPre) && ResourceLocation.isValidResourceLocation(substring)) {
+        if (name.startsWith(tagPre) && (ResourceLocation.tryParse(substring) != null)) {
             TagKey<Item> tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(substring));
             tagTest.add(tagKey);
         }

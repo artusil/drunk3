@@ -22,7 +22,7 @@ public class SyncAuthModels implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncAuthModels> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, SyncAuthModels message) {
-            SyncAuthModels.encode(buffer, message);
+            SyncAuthModels.encode(message, buffer);
         }
 
         @Override

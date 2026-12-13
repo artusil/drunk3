@@ -22,7 +22,7 @@ public class ModelInfoButton extends Button {
 
     @Override
     @Keep
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float pPartialTick) {
+    public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float pPartialTick) {
         Minecraft minecraft = Minecraft.getInstance();
         Font font = minecraft.font;
         if (isSelect) {

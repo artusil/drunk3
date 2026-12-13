@@ -22,7 +22,7 @@ public class HandleFile implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, HandleFile> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, HandleFile message) {
-            HandleFile.encode(buffer, message);
+            HandleFile.encode(message, buffer);
         }
 
         @Override

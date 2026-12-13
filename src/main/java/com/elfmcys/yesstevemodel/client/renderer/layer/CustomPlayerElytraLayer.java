@@ -45,8 +45,8 @@ public class CustomPlayerElytraLayer<T extends LivingEntity & IAnimatable> exten
                 if (livingEntity instanceof AbstractClientPlayer player) {
                     if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
                         texture = player.getElytraTextureLocation();
-                    } else if (player.isCapeLoaded() && player.getCloakTextureLocation() != null && player.isModelPartShown(PlayerModelPart.CAPE)) {
-                        texture = player.getCloakTextureLocation();
+                    } else if (player.getSkin().capeTexture() != null && player.isModelPartShown(PlayerModelPart.CAPE)) {
+                        texture = player.getSkin().capeTexture();
                     } else {
                         texture = WINGS_LOCATION;
                     }

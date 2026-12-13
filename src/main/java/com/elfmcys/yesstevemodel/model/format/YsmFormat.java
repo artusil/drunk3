@@ -27,7 +27,7 @@ public final class YsmFormat {
         Collection<File> ysmFiles = FileUtils.listFiles(rootPath.toFile(), new String[]{"ysm"}, false);
         for (File ysmFile : ysmFiles) {
             String modelId = removeExtension(ysmFile.getName());
-            if (!ResourceLocation.isValidResourceLocation(modelId)) {
+            if (!(ResourceLocation.tryParse(modelId) != null)) {
                 continue;
             }
             try {

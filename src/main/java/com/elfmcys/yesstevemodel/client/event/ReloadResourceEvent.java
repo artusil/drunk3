@@ -20,7 +20,7 @@ public class ReloadResourceEvent {
     private static final Pattern INT_REG = Pattern.compile("^[0-9]*$");
 
     @SubscribeEvent
-    public static void onTextureStitchEventPost(TextureStitchEvent.Post event) {
+    public static void onTextureStitchEventPost(TextureAtlasStitchedEvent event) {
         if (BLOCK_ATLAS_TEXTURE.equals(event.getAtlas().location())) {
             ClientModelManager.loadDefaultModel();
             ClientModelManager.CACHE_MD5.forEach(RequestLoadModel::loadModel);

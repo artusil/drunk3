@@ -33,7 +33,7 @@ public class OpenModelFolderScreen extends Screen {
     @Override
     @Keep
     public void render(GuiGraphics graphics, int pMouseX, int pMouseY, float pPartialTick) {
-        renderBackground(graphics);
+        renderBackground(graphics, pMouseX, pMouseY, pPartialTick);
         graphics.drawWordWrap(font, Component.translatable("gui.yes_steve_model.open_model_folder.tips"),
                 (width - 400) / 2, height / 2 - 80, 400, 0XFFFFFF);
         super.render(graphics, pMouseX, pMouseY, pPartialTick);

@@ -18,12 +18,12 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 @EventBusSubscriber(modid = YesSteveModel.MOD_ID)
 public final class CommandRegistry {
-    public static final DeferredRegister<ArgumentTypeInfo<?, ?>> COMMAND_ARGUMENT_TYPES = DeferredRegister.create(Registries.COMMAND_ARGUMENT_TYPES, YesSteveModel.MOD_ID);
-    public static final DeferredHolder<SingletonArgumentInfo<ModelsArgument>> MODELS_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("models", () ->
+    public static final DeferredRegister<ArgumentTypeInfo<?, ?>> COMMAND_ARGUMENT_TYPES = DeferredRegister.create(Registries.COMMAND_ARGUMENT_TYPE, YesSteveModel.MOD_ID);
+    public static final DeferredHolder<ArgumentTypeInfo<?, ?>, SingletonArgumentInfo<ModelsArgument>> MODELS_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("models", () ->
             ArgumentTypeInfos.registerByClass(ModelsArgument.class, SingletonArgumentInfo.contextFree(ModelsArgument::ids)));
-    public static final DeferredHolder<SingletonArgumentInfo<AnimationArgument>> ANIMATIONS_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("animations", () ->
+    public static final DeferredHolder<ArgumentTypeInfo<?, ?>, SingletonArgumentInfo<AnimationArgument>> ANIMATIONS_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("animations", () ->
             ArgumentTypeInfos.registerByClass(AnimationArgument.class, SingletonArgumentInfo.contextFree(AnimationArgument::animations)));
-    public static final DeferredHolder<SingletonArgumentInfo<TexturesArgument>> TEXTURES_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("textures", () ->
+    public static final DeferredHolder<ArgumentTypeInfo<?, ?>, SingletonArgumentInfo<TexturesArgument>> TEXTURES_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("textures", () ->
             ArgumentTypeInfos.registerByClass(TexturesArgument.class, SingletonArgumentInfo.contextFree(TexturesArgument::ids)));
 
     @SubscribeEvent

@@ -25,7 +25,7 @@ public class SyncModelInfo implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncModelInfo> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, SyncModelInfo message) {
-            SyncModelInfo.encode(buffer, message);
+            SyncModelInfo.encode(message, buffer);
         }
 
         @Override

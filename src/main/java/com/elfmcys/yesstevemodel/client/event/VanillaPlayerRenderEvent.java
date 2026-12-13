@@ -29,15 +29,7 @@ public class VanillaPlayerRenderEvent {
         if (isVanillaPlayer(event.getModelId()) && player instanceof AbstractClientPlayer clientPlayer) {
             animatable.setPlayer(player);
             animatable.setMainModel(ModelIdUtil.getMainId(event.getModelId()));
-            ResourceLocation location;
-            Minecraft minecraft = Minecraft.getInstance();
-            Map<MinecraftProfileTexture.Type, MinecraftProfileTexture> map = minecraft.getSkinManager().getInsecureSkinInformation(clientPlayer.getGameProfile());
-            if (map.containsKey(MinecraftProfileTexture.Type.SKIN)) {
-                location = minecraft.getSkinManager().registerTexture(map.get(MinecraftProfileTexture.Type.SKIN), MinecraftProfileTexture.Type.SKIN);
-            } else {
-                location = getDefaultSkin(event.getModelId());
-            }
-            animatable.setTexture(location);
+            animatable.setTexture(clientPlayer.getSkin().texture());
         }
     }
 

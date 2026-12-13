@@ -18,7 +18,7 @@ public class SetPlayAnimation implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, SetPlayAnimation> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, SetPlayAnimation message) {
-            SetPlayAnimation.encode(buffer, message);
+            SetPlayAnimation.encode(message, buffer);
         }
 
         @Override

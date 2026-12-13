@@ -26,7 +26,7 @@ public class RequestLoadModel implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, RequestLoadModel> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, RequestLoadModel message) {
-            RequestLoadModel.encode(buffer, message);
+            RequestLoadModel.encode(message, buffer);
         }
 
         @Override

@@ -150,7 +150,7 @@ public class ModelCommand {
         Collection<File> dirs = FileUtils.listFiles(rootPath.toFile(), DirectoryFileFilter.INSTANCE, null);
         for (File dir : dirs) {
             String dirName = dir.getName();
-            if (!ResourceLocation.isValidResourceLocation(dirName)) {
+            if (!(ResourceLocation.tryParse(dirName) != null)) {
                 context.getSource().sendSuccess(() -> Component.translatable("message.yes_steve_model.model.reload.error.dir_name", dirName), true);
             }
             boolean noMainModelFile = true;
@@ -169,7 +169,7 @@ public class ModelCommand {
                     noTextureFile = false;
                     String name = file.getName();
                     name = name.substring(0, name.length() - 4);
-                    if (!ResourceLocation.isValidResourceLocation(name)) {
+                    if (!(ResourceLocation.tryParse(name) != null)) {
                         String showName = String.format("%s/%s.png", dirName, name);
                         context.getSource().sendSuccess(() -> Component.translatable("message.yes_steve_model.model.reload.error.texture_name", showName), true);
                     }

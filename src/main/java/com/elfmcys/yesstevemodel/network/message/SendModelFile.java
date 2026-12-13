@@ -23,7 +23,7 @@ public class SendModelFile implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, SendModelFile> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, SendModelFile message) {
-            SendModelFile.encode(buffer, message);
+            SendModelFile.encode(message, buffer);
         }
 
         @Override

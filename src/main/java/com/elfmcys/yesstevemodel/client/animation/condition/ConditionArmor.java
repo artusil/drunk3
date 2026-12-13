@@ -33,7 +33,7 @@ public class ConditionArmor {
                 return;
             }
             String id = matcherId.group(2);
-            if (!ResourceLocation.isValidResourceLocation(id)) {
+            if (!(ResourceLocation.tryParse(id) != null)) {
                 return;
             }
             ResourceLocation res = ResourceLocation.parse(id);
@@ -52,7 +52,7 @@ public class ConditionArmor {
                 return;
             }
             String id = matcherTag.group(2);
-            if (!ResourceLocation.isValidResourceLocation(id)) {
+            if (!(ResourceLocation.tryParse(id) != null)) {
                 return;
             }
             TagKey<Item> tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(id));

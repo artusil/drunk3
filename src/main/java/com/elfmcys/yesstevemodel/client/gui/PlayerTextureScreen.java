@@ -155,7 +155,7 @@ public class PlayerTextureScreen extends Screen {
             return;
         }
 
-        renderBackground(graphics);
+        renderBackground(graphics, mouseX, mouseY, partialTick);
         graphics.fillGradient(x, y + 22, x + 90, y + 235, 0xff_222222, 0xff_222222);
         graphics.fillGradient(x + 93, y, x + 299, y + 235, 0xff_222222, 0xff_222222);
         graphics.fillGradient(x + 302, y, x + 420, y + 235, 0xff_222222, 0xff_222222);
@@ -206,23 +206,23 @@ public class PlayerTextureScreen extends Screen {
 
     @Override
     @Keep
-    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (minecraft == null) {
             return false;
         }
-        if (delta != 0) {
+        if (scrollY != 0) {
             if (inViewRange(mouseX, mouseY)) {
-                changeScaleValue((float) delta * 0.07f);
+                changeScaleValue((float) scrollY * 0.07f);
                 return true;
             }
             if (inAnimationRange(mouseX, mouseY)) {
-                return scrollAnimationPage(delta);
+                return scrollAnimationPage(scrollY);
             }
             if (inTextureRange(mouseX, mouseY)) {
-                return scrollTexturePage(delta);
+                return scrollTexturePage(scrollY);
             }
         }
-        return super.mouseScrolled(mouseX, mouseY, delta);
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     private boolean scrollTexturePage(double delta) {

@@ -1,7 +1,7 @@
 package com.elfmcys.yesstevemodel.capability;
 
 import com.google.common.collect.Sets;
-import net.minecraft.nbt.INBTSerializable;
+import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;

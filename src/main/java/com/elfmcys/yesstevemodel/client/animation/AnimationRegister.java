@@ -243,7 +243,7 @@ public class AnimationRegister {
 
     private static boolean hasCape(Player player) {
         if (player instanceof AbstractClientPlayer clientPlayer) {
-            return clientPlayer.isCapeLoaded() && !player.isInvisible() && clientPlayer.isModelPartShown(PlayerModelPart.CAPE) && clientPlayer.getCloakTextureLocation() != null;
+            return clientPlayer.getSkin().capeTexture() != null && !player.isInvisible() && clientPlayer.isModelPartShown(PlayerModelPart.CAPE);
         }
         return false;
     }

@@ -17,7 +17,7 @@ public class CompleteFeedback implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, CompleteFeedback> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, CompleteFeedback message) {
-            CompleteFeedback.encode(buffer, message);
+            CompleteFeedback.encode(message, buffer);
         }
 
         @Override

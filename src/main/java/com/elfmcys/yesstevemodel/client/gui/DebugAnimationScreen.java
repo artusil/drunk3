@@ -41,7 +41,7 @@ public class DebugAnimationScreen implements LayeredDraw.Layer {
 
         Minecraft mc = Minecraft.getInstance();
         float partialTick = deltaTracker.getGameTimeDeltaPartialTick(false);
-        if (mc.options.renderDebug) {
+        if (mc.getDebugOverlay().showDebugScreen()) {
             return;
         }
 
@@ -148,7 +148,7 @@ public class DebugAnimationScreen implements LayeredDraw.Layer {
 
     private static boolean hasCape(Player player) {
         if (player instanceof AbstractClientPlayer clientPlayer) {
-            return clientPlayer.isCapeLoaded() && !player.isInvisible() && clientPlayer.isModelPartShown(PlayerModelPart.CAPE) && clientPlayer.getCloakTextureLocation() != null;
+            return clientPlayer.getSkin().capeTexture() != null && !player.isInvisible() && clientPlayer.isModelPartShown(PlayerModelPart.CAPE);
         }
         return false;
     }
@@ -168,7 +168,7 @@ public class DebugAnimationScreen implements LayeredDraw.Layer {
         if (useItem.isEmpty()) {
             return 0.0;
         } else {
-            return useItem.getUseDuration();
+            return useItem.getUseDuration(player);
         }
     }
 

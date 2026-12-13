@@ -21,7 +21,7 @@ public class RefreshModelManage implements CustomPacketPayload {
     public static final StreamCodec<RegistryFriendlyByteBuf, RefreshModelManage> CODEC = new StreamCodec<>() {
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, RefreshModelManage message) {
-            RefreshModelManage.encode(buffer, message);
+            RefreshModelManage.encode(message, buffer);
         }
 
         @Override

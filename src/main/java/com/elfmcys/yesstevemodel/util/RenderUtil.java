@@ -25,6 +25,7 @@ import org.joml.Quaternionf;
 
 import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
+import org.joml.Matrix4fStack;
 
 @SuppressWarnings("all")
 public final class RenderUtil {
@@ -41,8 +42,8 @@ public final class RenderUtil {
                 entity.setMainModel(ModelIdUtil.getMainId(modelId));
                 entity.setTexture(textureId);
 
-                PoseStack viewStack = RenderSystem.getModelViewStack();
-                viewStack.pushPose();
+                Matrix4fStack viewStack = RenderSystem.getModelViewStack();
+                viewStack.pushMatrix();
                 viewStack.translate(pPosX, pPosY, 1050.0D);
                 viewStack.scale(1.0F, 1.0F, -1.0F);
                 RenderSystem.applyModelViewMatrix();
@@ -122,7 +123,7 @@ public final class RenderUtil {
                 player.yHeadRot = yHeadRot;
                 player.setPose(pose);
 
-                viewStack.popPose();
+                viewStack.popMatrix();
                 RenderSystem.applyModelViewMatrix();
                 Lighting.setupFor3DItems();
             }
@@ -166,7 +167,7 @@ public final class RenderUtil {
             poseStack.translate(1, 0, -3);
         }
         poseStack.translate(-1, 1, 1);
-        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(Blocks.GRASS.defaultBlockState(), poseStack, bufferSource, 0xf000f0, OverlayTexture.NO_OVERLAY);
+        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(Blocks.SHORT_GRASS.defaultBlockState(), poseStack, bufferSource, 0xf000f0, OverlayTexture.NO_OVERLAY);
         poseStack.translate(0, 0, 1);
         Minecraft.getInstance().getBlockRenderer().renderSingleBlock(Blocks.RED_TULIP.defaultBlockState(), poseStack, bufferSource, 0xf000f0, OverlayTexture.NO_OVERLAY);
 
@@ -192,7 +193,7 @@ public final class RenderUtil {
 
     private static void renderExtraEntity(float yaw, LocalPlayer player, PoseStack poseStack, EntityRenderDispatcher dispatcher, MultiBufferSource.BufferSource bufferSource, Entity entity) {
         poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
-        dispatcher.render(entity, 0, -entity.getPassengersRidingOffset() - player.getMyRidingOffset(), 0, 0, 1.0f, poseStack, bufferSource, 0xf000f0);
+        dispatcher.render(entity, 0, -(float) entity.getVehicleAttachmentPoint(player).y, 0, 0, 1.0f, poseStack, bufferSource, 0xf000f0);
     }
 
     public static void renderEntityInInventory(int pPosX, int pPosY, int pScale, LocalPlayer player, ResourceLocation modelId, ResourceLocation textureId, Consumer<CustomPlayerEntity> consumer) {
@@ -223,8 +224,8 @@ public final class RenderUtil {
         entity.setMainModel(ModelIdUtil.getMainId(modelId));
         entity.setTexture(textureId);
 
-        PoseStack viewStack = RenderSystem.getModelViewStack();
-        viewStack.pushPose();
+        Matrix4fStack viewStack = RenderSystem.getModelViewStack();
+        viewStack.pushMatrix();
         viewStack.translate(pPosX, pPosY, 1050.0D);
         viewStack.scale(1.0F, 1.0F, -1.0F);
         RenderSystem.applyModelViewMatrix();
@@ -294,14 +295,14 @@ public final class RenderUtil {
             i++;
         }
 
-        viewStack.popPose();
+        viewStack.popMatrix();
         RenderSystem.applyModelViewMatrix();
         Lighting.setupFor3DItems();
     }
 
     public static void renderPlayerEntity(LocalPlayer player, double posX, double posY, float scale, float yawOffset, int z) {
-        PoseStack viewStack = RenderSystem.getModelViewStack();
-        viewStack.pushPose();
+        Matrix4fStack viewStack = RenderSystem.getModelViewStack();
+        viewStack.pushMatrix();
         viewStack.translate(posX + scale * 0.5, posY + scale * 2, z);
         viewStack.scale(1, 1, -1);
         RenderSystem.applyModelViewMatrix();
@@ -320,7 +321,7 @@ public final class RenderUtil {
         RenderSystem.runAsFancy(() -> renderDispatcher.render(player, 0, 0, 0.0D, 0.0F, 1.0F, stack, buffer, 15728880));
         buffer.endBatch();
         renderDispatcher.setRenderShadow(true);
-        viewStack.popPose();
+        viewStack.popMatrix();
         RenderSystem.applyModelViewMatrix();
         Lighting.setupFor3DItems();
     }

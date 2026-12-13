@@ -32,7 +32,7 @@ public final class ZipFormat {
         Collection<File> zipFiles = FileUtils.listFiles(rootPath.toFile(), new String[]{"zip"}, false);
         for (File file : zipFiles) {
             String modelId = removeExtension(file.getName());
-            if (!ResourceLocation.isValidResourceLocation(modelId)) {
+            if (!(ResourceLocation.tryParse(modelId) != null)) {
                 continue;
             }
             try (ZipFile zipFile = new ZipFile(file)) {
