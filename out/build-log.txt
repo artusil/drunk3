@@ -41,82 +41,23 @@ Daemon will be stopped at the end of the build
 > Task :processStubsResources NO-SOURCE
 > Task :stubsClasses
 
-> Task :compileJava FAILED
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/ModelInfoCapability.java:9: error: ModelInfoCapability is not abstract and does not override abstract method deserializeNBT(Provider,CompoundTag) in INBTSerializable
-public class ModelInfoCapability implements INBTSerializable<CompoundTag> {
-       ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/AuthModelsCapability.java:12: error: AuthModelsCapability is not abstract and does not override abstract method deserializeNBT(Provider,ListTag) in INBTSerializable
-public class AuthModelsCapability implements INBTSerializable<ListTag> {
-       ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/StarModelsCapability.java:12: error: StarModelsCapability is not abstract and does not override abstract method deserializeNBT(Provider,ListTag) in INBTSerializable
-public class StarModelsCapability implements INBTSerializable<ListTag> {
-       ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:47: error: incompatible types: possible lossy conversion from double to float
-                viewStack.translate(pPosX, pPosY, 1050.0D);
-                                                  ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:229: error: incompatible types: possible lossy conversion from double to float
-        viewStack.translate(pPosX, pPosY, 1050.0D);
-                            ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:306: error: incompatible types: possible lossy conversion from double to float
-        viewStack.translate(posX + scale * 0.5, posY + scale * 2, z);
-                                 ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/animation/AnimationRegister.java:266: error: method getUseDuration in class ItemStack cannot be applied to given types;
-            return useItem.getUseDuration();
-                          ^
-  required: LivingEntity
-  found:    no arguments
-  reason: actual and formal argument lists differ in length
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/animation/condition/ConditionalSwing.java:31: error: cannot find symbol
-            TagKey<Item> tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(substring));
-                                                ^
-  symbol:   variable Registries
-  location: class ConditionalSwing
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:46: error: cannot find symbol
-                    if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
-                              ^
-  symbol:   method isElytraLoaded()
-  location: variable player of type AbstractClientPlayer
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:46: error: cannot find symbol
-                    if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
-                                                         ^
-  symbol:   method getElytraTextureLocation()
-  location: variable player of type AbstractClientPlayer
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:47: error: cannot find symbol
-                        texture = player.getElytraTextureLocation();
-                                        ^
-  symbol:   method getElytraTextureLocation()
-  location: variable player of type AbstractClientPlayer
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:62: error: method getArmorFoilBuffer in class ItemRenderer cannot be applied to given types;
-                VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(bufferIn, RenderType.armorCutoutNoCull(texture), false, stack.hasFoil());
-                                                            ^
-  required: MultiBufferSource,RenderType,boolean
-  found:    MultiBufferSource,RenderType,boolean,boolean
-  reason: actual and formal argument lists differ in length
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:63: error: no suitable method found for renderToBuffer(PoseStack,VertexConsumer,int,int,float,float,float,float)
-                this.elytraModel.renderToBuffer(poseStack, vertexconsumer, packedLightIn, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
-                                ^
-    method Model.renderToBuffer(PoseStack,VertexConsumer,int,int) is not applicable
-      (actual and formal argument lists differ in length)
-    method AgeableListModel.renderToBuffer(PoseStack,VertexConsumer,int,int,int) is not applicable
-      (actual and formal argument lists differ in length)
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ConfigCheckBox.java:13: error: constructor Checkbox in class Checkbox cannot be applied to given types;
-        super(pX, pY, 400, 20, Component.translatable("gui.yes_steve_model.config." + key), Minecraft.getInstance().font, configSpec.get(), (box, value) -> configSpec.set(value));
+> Task :compileJava
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ConfigCheckBox.java:13: error: Checkbox(int,int,int,Component,Font,boolean,OnValueChange) is not public in Checkbox; cannot be accessed from outside package
+        super(pX, pY, 400, Component.translatable("gui.yes_steve_model.config." + key), Minecraft.getInstance().font, configSpec.get(), (box, value) -> configSpec.set(value));
         ^
-  required: int,int,int,Component,Font,boolean,OnValueChange
-  found:    int,int,int,int,MutableComponent,Font,Boolean,(box,value[...]alue)
-  reason: actual and formal argument lists differ in length
 /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DisclaimerScreen.java:39: error: constructor Checkbox in class Checkbox cannot be applied to given types;
-        readCheckbox = new Checkbox((width - readTextWidth) / 2, y + totalHeight - 50, readTextWidth, 20, readCheckboxText, this.font, !GeneralConfig.DISCLAIMER_SHOW.get(), Checkbox.OnValueChange.NOP);
+        readCheckbox = new Checkbox((width - readTextWidth) / 2, y + totalHeight - 50, readCheckboxText, this.font, !GeneralConfig.DISCLAIMER_SHOW.get(), Checkbox.OnValueChange.NOP);
                        ^
   required: int,int,int,Component,Font,boolean,OnValueChange
-  found:    int,int,int,int,MutableComponent,Font,boolean,OnValueChange
+  found:    int,int,MutableComponent,Font,boolean,OnValueChange
   reason: actual and formal argument lists differ in length
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-15 errors
+2 errors
+
+> Task :compileJava FAILED
 
 [Incubating] Problems report is available at: file:///home/runner/work/drunk3/drunk3/build/reports/problems/problems-report.html
 
@@ -125,81 +66,20 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':compileJava'.
 > Compilation failed; see the compiler output below.
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/animation/AnimationRegister.java:266: error: method getUseDuration in class ItemStack cannot be applied to given types;
-              return useItem.getUseDuration();
-                            ^
-    required: LivingEntity
-    found:    no arguments
-    reason: actual and formal argument lists differ in length
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:62: error: method getArmorFoilBuffer in class ItemRenderer cannot be applied to given types;
-                  VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(bufferIn, RenderType.armorCutoutNoCull(texture), false, stack.hasFoil());
-                                                              ^
-    required: MultiBufferSource,RenderType,boolean
-    found:    MultiBufferSource,RenderType,boolean,boolean
-    reason: actual and formal argument lists differ in length
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ConfigCheckBox.java:13: error: constructor Checkbox in class Checkbox cannot be applied to given types;
-          super(pX, pY, 400, 20, Component.translatable("gui.yes_steve_model.config." + key), Minecraft.getInstance().font, configSpec.get(), (box, value) -> configSpec.set(value));
-          ^
-    required: int,int,int,Component,Font,boolean,OnValueChange
-    found:    int,int,int,int,MutableComponent,Font,Boolean,(box,value[...]alue)
-    reason: actual and formal argument lists differ in length
   /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DisclaimerScreen.java:39: error: constructor Checkbox in class Checkbox cannot be applied to given types;
-          readCheckbox = new Checkbox((width - readTextWidth) / 2, y + totalHeight - 50, readTextWidth, 20, readCheckboxText, this.font, !GeneralConfig.DISCLAIMER_SHOW.get(), Checkbox.OnValueChange.NOP);
+          readCheckbox = new Checkbox((width - readTextWidth) / 2, y + totalHeight - 50, readCheckboxText, this.font, !GeneralConfig.DISCLAIMER_SHOW.get(), Checkbox.OnValueChange.NOP);
                          ^
     required: int,int,int,Component,Font,boolean,OnValueChange
-    found:    int,int,int,int,MutableComponent,Font,boolean,OnValueChange
+    found:    int,int,MutableComponent,Font,boolean,OnValueChange
     reason: actual and formal argument lists differ in length
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:63: error: no suitable method found for renderToBuffer(PoseStack,VertexConsumer,int,int,float,float,float,float)
-                  this.elytraModel.renderToBuffer(poseStack, vertexconsumer, packedLightIn, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
-                                  ^
-      method Model.renderToBuffer(PoseStack,VertexConsumer,int,int) is not applicable
-        (actual and formal argument lists differ in length)
-      method AgeableListModel.renderToBuffer(PoseStack,VertexConsumer,int,int,int) is not applicable
-        (actual and formal argument lists differ in length)
   Note: Recompile with -Xlint:deprecation for details.
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:47: error: incompatible types: possible lossy conversion from double to float
-                  viewStack.translate(pPosX, pPosY, 1050.0D);
-                                                    ^
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:229: error: incompatible types: possible lossy conversion from double to float
-          viewStack.translate(pPosX, pPosY, 1050.0D);
-                              ^
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:306: error: incompatible types: possible lossy conversion from double to float
-          viewStack.translate(posX + scale * 0.5, posY + scale * 2, z);
-                                   ^
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/ModelInfoCapability.java:9: error: ModelInfoCapability is not abstract and does not override abstract method deserializeNBT(Provider,CompoundTag) in INBTSerializable
-  public class ModelInfoCapability implements INBTSerializable<CompoundTag> {
-         ^
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/AuthModelsCapability.java:12: error: AuthModelsCapability is not abstract and does not override abstract method deserializeNBT(Provider,ListTag) in INBTSerializable
-  public class AuthModelsCapability implements INBTSerializable<ListTag> {
-         ^
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/StarModelsCapability.java:12: error: StarModelsCapability is not abstract and does not override abstract method deserializeNBT(Provider,ListTag) in INBTSerializable
-  public class StarModelsCapability implements INBTSerializable<ListTag> {
-         ^
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/animation/condition/ConditionalSwing.java:31: error: cannot find symbol
-              TagKey<Item> tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(substring));
-                                                  ^
-    symbol:   variable Registries
-    location: class ConditionalSwing
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ConfigCheckBox.java:13: error: Checkbox(int,int,int,Component,Font,boolean,OnValueChange) is not public in Checkbox; cannot be accessed from outside package
+          super(pX, pY, 400, Component.translatable("gui.yes_steve_model.config." + key), Minecraft.getInstance().font, configSpec.get(), (box, value) -> configSpec.set(value));
+          ^
   Note: Recompile with -Xlint:unchecked for details.
   Note: Some input files use or override a deprecated API.
-  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
   Note: Some input files use unchecked or unsafe operations.
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:46: error: cannot find symbol
-                      if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
-                                ^
-    symbol:   method isElytraLoaded()
-    location: variable player of type AbstractClientPlayer
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:46: error: cannot find symbol
-                      if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
-                                                           ^
-    symbol:   method getElytraTextureLocation()
-    location: variable player of type AbstractClientPlayer
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:47: error: cannot find symbol
-                          texture = player.getElytraTextureLocation();
-                                          ^
-    symbol:   method getElytraTextureLocation()
-    location: variable player of type AbstractClientPlayer
-  15 errors
+  2 errors
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
@@ -240,81 +120,20 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compile
 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
 Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/animation/AnimationRegister.java:266: error: method getUseDuration in class ItemStack cannot be applied to given types;
-            return useItem.getUseDuration();
-                          ^
-  required: LivingEntity
-  found:    no arguments
-  reason: actual and formal argument lists differ in length
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:62: error: method getArmorFoilBuffer in class ItemRenderer cannot be applied to given types;
-                VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(bufferIn, RenderType.armorCutoutNoCull(texture), false, stack.hasFoil());
-                                                            ^
-  required: MultiBufferSource,RenderType,boolean
-  found:    MultiBufferSource,RenderType,boolean,boolean
-  reason: actual and formal argument lists differ in length
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ConfigCheckBox.java:13: error: constructor Checkbox in class Checkbox cannot be applied to given types;
-        super(pX, pY, 400, 20, Component.translatable("gui.yes_steve_model.config." + key), Minecraft.getInstance().font, configSpec.get(), (box, value) -> configSpec.set(value));
-        ^
-  required: int,int,int,Component,Font,boolean,OnValueChange
-  found:    int,int,int,int,MutableComponent,Font,Boolean,(box,value[...]alue)
-  reason: actual and formal argument lists differ in length
 /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DisclaimerScreen.java:39: error: constructor Checkbox in class Checkbox cannot be applied to given types;
-        readCheckbox = new Checkbox((width - readTextWidth) / 2, y + totalHeight - 50, readTextWidth, 20, readCheckboxText, this.font, !GeneralConfig.DISCLAIMER_SHOW.get(), Checkbox.OnValueChange.NOP);
+        readCheckbox = new Checkbox((width - readTextWidth) / 2, y + totalHeight - 50, readCheckboxText, this.font, !GeneralConfig.DISCLAIMER_SHOW.get(), Checkbox.OnValueChange.NOP);
                        ^
   required: int,int,int,Component,Font,boolean,OnValueChange
-  found:    int,int,int,int,MutableComponent,Font,boolean,OnValueChange
+  found:    int,int,MutableComponent,Font,boolean,OnValueChange
   reason: actual and formal argument lists differ in length
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:63: error: no suitable method found for renderToBuffer(PoseStack,VertexConsumer,int,int,float,float,float,float)
-                this.elytraModel.renderToBuffer(poseStack, vertexconsumer, packedLightIn, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
-                                ^
-    method Model.renderToBuffer(PoseStack,VertexConsumer,int,int) is not applicable
-      (actual and formal argument lists differ in length)
-    method AgeableListModel.renderToBuffer(PoseStack,VertexConsumer,int,int,int) is not applicable
-      (actual and formal argument lists differ in length)
 Note: Recompile with -Xlint:deprecation for details.
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:47: error: incompatible types: possible lossy conversion from double to float
-                viewStack.translate(pPosX, pPosY, 1050.0D);
-                                                  ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:229: error: incompatible types: possible lossy conversion from double to float
-        viewStack.translate(pPosX, pPosY, 1050.0D);
-                            ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:306: error: incompatible types: possible lossy conversion from double to float
-        viewStack.translate(posX + scale * 0.5, posY + scale * 2, z);
-                                 ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/ModelInfoCapability.java:9: error: ModelInfoCapability is not abstract and does not override abstract method deserializeNBT(Provider,CompoundTag) in INBTSerializable
-public class ModelInfoCapability implements INBTSerializable<CompoundTag> {
-       ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/AuthModelsCapability.java:12: error: AuthModelsCapability is not abstract and does not override abstract method deserializeNBT(Provider,ListTag) in INBTSerializable
-public class AuthModelsCapability implements INBTSerializable<ListTag> {
-       ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/StarModelsCapability.java:12: error: StarModelsCapability is not abstract and does not override abstract method deserializeNBT(Provider,ListTag) in INBTSerializable
-public class StarModelsCapability implements INBTSerializable<ListTag> {
-       ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/animation/condition/ConditionalSwing.java:31: error: cannot find symbol
-            TagKey<Item> tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(substring));
-                                                ^
-  symbol:   variable Registries
-  location: class ConditionalSwing
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ConfigCheckBox.java:13: error: Checkbox(int,int,int,Component,Font,boolean,OnValueChange) is not public in Checkbox; cannot be accessed from outside package
+        super(pX, pY, 400, Component.translatable("gui.yes_steve_model.config." + key), Minecraft.getInstance().font, configSpec.get(), (box, value) -> configSpec.set(value));
+        ^
 Note: Recompile with -Xlint:unchecked for details.
 Note: Some input files use or override a deprecated API.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
 Note: Some input files use unchecked or unsafe operations.
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:46: error: cannot find symbol
-                    if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
-                              ^
-  symbol:   method isElytraLoaded()
-  location: variable player of type AbstractClientPlayer
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:46: error: cannot find symbol
-                    if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
-                                                         ^
-  symbol:   method getElytraTextureLocation()
-  location: variable player of type AbstractClientPlayer
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:47: error: cannot find symbol
-                        texture = player.getElytraTextureLocation();
-                                        ^
-  symbol:   method getElytraTextureLocation()
-  location: variable player of type AbstractClientPlayer
-15 errors
+2 errors
 	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:89)
 	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:50)
 	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.delegateAndHandleErrors(NormalizingJavaCompiler.java:98)
