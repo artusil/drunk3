@@ -8,6 +8,6 @@ public final class FirstPersonAPI {
         return false;
     }
 
-    public static void registerPlayerHandler(PlayerOffsetHandler handler) {
+    public static void registerPlayerHandler(Object handler) {
     }
 }

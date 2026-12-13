@@ -48,6 +48,11 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+// Stubs compile against the same classpath as the main sources (Minecraft + NeoForge).
+configurations.named('stubsCompileClasspath') {
+    extendsFrom(configurations.implementation)
+}
+
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
     compileOnly sourceSets.stubs.output
