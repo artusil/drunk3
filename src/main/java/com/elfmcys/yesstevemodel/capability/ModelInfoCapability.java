@@ -2,6 +2,7 @@ package com.elfmcys.yesstevemodel.capability;
 
 import com.elfmcys.yesstevemodel.YesSteveModel;
 import com.elfmcys.yesstevemodel.config.GeneralConfig;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.minecraft.resources.ResourceLocation;
@@ -71,7 +72,7 @@ public class ModelInfoCapability implements INBTSerializable<CompoundTag> {
         this.dirty = dirty;
     }
 
-    public CompoundTag serializeNBT() {
+    public CompoundTag serializeNBT(HolderLookup.Provider provider) {
         CompoundTag tag = new CompoundTag();
         tag.putString("model_id", this.modelId.toString());
         tag.putString("select_texture", this.selectTexture.toString());
@@ -80,7 +81,7 @@ public class ModelInfoCapability implements INBTSerializable<CompoundTag> {
         return tag;
     }
 
-    public void deserializeNBT(CompoundTag nbt) {
+    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
         this.modelId = ResourceLocation.parse(nbt.getString("model_id"));
         this.selectTexture = ResourceLocation.parse(nbt.getString("select_texture"));
         this.animation = nbt.getString("animation");

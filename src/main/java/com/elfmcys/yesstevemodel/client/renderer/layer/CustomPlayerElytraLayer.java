@@ -43,8 +43,8 @@ public class CustomPlayerElytraLayer<T extends LivingEntity & IAnimatable> exten
             if (!geoModel.elytraBones.isEmpty()) {
                 ResourceLocation texture;
                 if (livingEntity instanceof AbstractClientPlayer player) {
-                    if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
-                        texture = player.getElytraTextureLocation();
+                    if (player.getSkin().elytraTexture() != null) {
+                        texture = player.getSkin().elytraTexture();
                     } else if (player.getSkin().capeTexture() != null && player.isModelPartShown(PlayerModelPart.CAPE)) {
                         texture = player.getSkin().capeTexture();
                     } else {
@@ -59,8 +59,8 @@ public class CustomPlayerElytraLayer<T extends LivingEntity & IAnimatable> exten
                 poseStack.mulPose(Axis.ZP.rotationDegrees(180));
                 poseStack.scale(2.0f, 2.0f, 2.0f);
                 this.elytraModel.setupAnim(livingEntity, pLimbSwing, pLimbSwingAmount, pAgeInTicks, pNetHeadYaw, pHeadPitch);
-                VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(bufferIn, RenderType.armorCutoutNoCull(texture), false, stack.hasFoil());
-                this.elytraModel.renderToBuffer(poseStack, vertexconsumer, packedLightIn, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+                VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(bufferIn, RenderType.armorCutoutNoCull(texture), stack.hasFoil());
+                this.elytraModel.renderToBuffer(poseStack, vertexconsumer, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
                 poseStack.popPose();
             }
         }

@@ -44,7 +44,7 @@ public final class RenderUtil {
 
                 Matrix4fStack viewStack = RenderSystem.getModelViewStack();
                 viewStack.pushMatrix();
-                viewStack.translate(pPosX, pPosY, 1050.0D);
+                viewStack.translate((float) pPosX, (float) pPosY, 1050.0F);
                 viewStack.scale(1.0F, 1.0F, -1.0F);
                 RenderSystem.applyModelViewMatrix();
 
@@ -226,7 +226,7 @@ public final class RenderUtil {
 
         Matrix4fStack viewStack = RenderSystem.getModelViewStack();
         viewStack.pushMatrix();
-        viewStack.translate(pPosX, pPosY, 1050.0D);
+        viewStack.translate((float) pPosX, (float) pPosY, 1050.0F);
         viewStack.scale(1.0F, 1.0F, -1.0F);
         RenderSystem.applyModelViewMatrix();
 
@@ -303,7 +303,7 @@ public final class RenderUtil {
     public static void renderPlayerEntity(LocalPlayer player, double posX, double posY, float scale, float yawOffset, int z) {
         Matrix4fStack viewStack = RenderSystem.getModelViewStack();
         viewStack.pushMatrix();
-        viewStack.translate(posX + scale * 0.5, posY + scale * 2, z);
+        viewStack.translate((float) (posX + scale * 0.5), (float) (posY + scale * 2), z);
         viewStack.scale(1, 1, -1);
         RenderSystem.applyModelViewMatrix();
         PoseStack stack = new PoseStack();

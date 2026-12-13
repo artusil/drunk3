@@ -2,6 +2,7 @@ package com.elfmcys.yesstevemodel.capability;
 
 import com.google.common.collect.Sets;
 import net.neoforged.neoforge.common.util.INBTSerializable;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
@@ -40,7 +41,7 @@ public class AuthModelsCapability implements INBTSerializable<ListTag> {
         authModels.clear();
     }
 
-    public ListTag serializeNBT() {
+    public ListTag serializeNBT(HolderLookup.Provider provider) {
         ListTag listTag = new ListTag();
         for (ResourceLocation modelId : authModels) {
             listTag.add(StringTag.valueOf(modelId.toString()));
@@ -48,7 +49,7 @@ public class AuthModelsCapability implements INBTSerializable<ListTag> {
         return listTag;
     }
 
-    public void deserializeNBT(ListTag nbt) {
+    public void deserializeNBT(HolderLookup.Provider provider, ListTag nbt) {
         this.authModels.clear();
         for (Tag tag : nbt) {
             authModels.add(ResourceLocation.parse(tag.getAsString()));
