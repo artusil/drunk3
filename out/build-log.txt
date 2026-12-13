@@ -42,25 +42,81 @@ Daemon will be stopped at the end of the build
 > Task :stubsClasses
 
 > Task :compileJava FAILED
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/RenderFirstPlayerBackground.java:86: error: illegal start of expression
-                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
-                                                                                                         ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/RenderFirstPlayerBackground.java:86: error: ';' expected
-                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
-                                                                                                                      ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/ReplacePlayerHandRenderEvent.java:68: error: illegal start of expression
-                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
-                                                                                                         ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/ReplacePlayerHandRenderEvent.java:68: error: ';' expected
-                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
-                                                                                                                      ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:53: error: illegal start of expression
-            if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, this.animatable, ModelIdUtil.getModelIdFromMainId(this.animatable.getMainModel())))).isCanceled() {
-                                                                                                                                                                 ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:53: error: ';' expected
-            if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, this.animatable, ModelIdUtil.getModelIdFromMainId(this.animatable.getMainModel())))).isCanceled() {
-                                                                                                                                                                              ^
-6 errors
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/ModelInfoCapability.java:9: error: ModelInfoCapability is not abstract and does not override abstract method deserializeNBT(Provider,CompoundTag) in INBTSerializable
+public class ModelInfoCapability implements INBTSerializable<CompoundTag> {
+       ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/AuthModelsCapability.java:12: error: AuthModelsCapability is not abstract and does not override abstract method deserializeNBT(Provider,ListTag) in INBTSerializable
+public class AuthModelsCapability implements INBTSerializable<ListTag> {
+       ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/StarModelsCapability.java:12: error: StarModelsCapability is not abstract and does not override abstract method deserializeNBT(Provider,ListTag) in INBTSerializable
+public class StarModelsCapability implements INBTSerializable<ListTag> {
+       ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:47: error: incompatible types: possible lossy conversion from double to float
+                viewStack.translate(pPosX, pPosY, 1050.0D);
+                                                  ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:229: error: incompatible types: possible lossy conversion from double to float
+        viewStack.translate(pPosX, pPosY, 1050.0D);
+                            ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:306: error: incompatible types: possible lossy conversion from double to float
+        viewStack.translate(posX + scale * 0.5, posY + scale * 2, z);
+                                 ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/animation/AnimationRegister.java:266: error: method getUseDuration in class ItemStack cannot be applied to given types;
+            return useItem.getUseDuration();
+                          ^
+  required: LivingEntity
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/animation/condition/ConditionalSwing.java:31: error: cannot find symbol
+            TagKey<Item> tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(substring));
+                                                ^
+  symbol:   variable Registries
+  location: class ConditionalSwing
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:46: error: cannot find symbol
+                    if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
+                              ^
+  symbol:   method isElytraLoaded()
+  location: variable player of type AbstractClientPlayer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:46: error: cannot find symbol
+                    if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
+                                                         ^
+  symbol:   method getElytraTextureLocation()
+  location: variable player of type AbstractClientPlayer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:47: error: cannot find symbol
+                        texture = player.getElytraTextureLocation();
+                                        ^
+  symbol:   method getElytraTextureLocation()
+  location: variable player of type AbstractClientPlayer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:62: error: method getArmorFoilBuffer in class ItemRenderer cannot be applied to given types;
+                VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(bufferIn, RenderType.armorCutoutNoCull(texture), false, stack.hasFoil());
+                                                            ^
+  required: MultiBufferSource,RenderType,boolean
+  found:    MultiBufferSource,RenderType,boolean,boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:63: error: no suitable method found for renderToBuffer(PoseStack,VertexConsumer,int,int,float,float,float,float)
+                this.elytraModel.renderToBuffer(poseStack, vertexconsumer, packedLightIn, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+                                ^
+    method Model.renderToBuffer(PoseStack,VertexConsumer,int,int) is not applicable
+      (actual and formal argument lists differ in length)
+    method AgeableListModel.renderToBuffer(PoseStack,VertexConsumer,int,int,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ConfigCheckBox.java:13: error: constructor Checkbox in class Checkbox cannot be applied to given types;
+        super(pX, pY, 400, 20, Component.translatable("gui.yes_steve_model.config." + key), Minecraft.getInstance().font, configSpec.get(), (box, value) -> configSpec.set(value));
+        ^
+  required: int,int,int,Component,Font,boolean,OnValueChange
+  found:    int,int,int,int,MutableComponent,Font,Boolean,(box,value[...]alue)
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DisclaimerScreen.java:39: error: constructor Checkbox in class Checkbox cannot be applied to given types;
+        readCheckbox = new Checkbox((width - readTextWidth) / 2, y + totalHeight - 50, readTextWidth, 20, readCheckboxText, this.font, !GeneralConfig.DISCLAIMER_SHOW.get(), Checkbox.OnValueChange.NOP);
+                       ^
+  required: int,int,int,Component,Font,boolean,OnValueChange
+  found:    int,int,int,int,MutableComponent,Font,boolean,OnValueChange
+  reason: actual and formal argument lists differ in length
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+15 errors
 
 [Incubating] Problems report is available at: file:///home/runner/work/drunk3/drunk3/build/reports/problems/problems-report.html
 
@@ -69,25 +125,81 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':compileJava'.
 > Compilation failed; see the compiler output below.
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/RenderFirstPlayerBackground.java:86: error: illegal start of expression
-                  if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
-                                                                                                           ^
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/ReplacePlayerHandRenderEvent.java:68: error: illegal start of expression
-                  if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
-                                                                                                           ^
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:53: error: illegal start of expression
-              if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, this.animatable, ModelIdUtil.getModelIdFromMainId(this.animatable.getMainModel())))).isCanceled() {
-                                                                                                                                                                   ^
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/RenderFirstPlayerBackground.java:86: error: ';' expected
-                  if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
-                                                                                                                        ^
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/ReplacePlayerHandRenderEvent.java:68: error: ';' expected
-                  if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
-                                                                                                                        ^
-  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:53: error: ';' expected
-              if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, this.animatable, ModelIdUtil.getModelIdFromMainId(this.animatable.getMainModel())))).isCanceled() {
-                                                                                                                                                                                ^
-  6 errors
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/animation/AnimationRegister.java:266: error: method getUseDuration in class ItemStack cannot be applied to given types;
+              return useItem.getUseDuration();
+                            ^
+    required: LivingEntity
+    found:    no arguments
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:62: error: method getArmorFoilBuffer in class ItemRenderer cannot be applied to given types;
+                  VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(bufferIn, RenderType.armorCutoutNoCull(texture), false, stack.hasFoil());
+                                                              ^
+    required: MultiBufferSource,RenderType,boolean
+    found:    MultiBufferSource,RenderType,boolean,boolean
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ConfigCheckBox.java:13: error: constructor Checkbox in class Checkbox cannot be applied to given types;
+          super(pX, pY, 400, 20, Component.translatable("gui.yes_steve_model.config." + key), Minecraft.getInstance().font, configSpec.get(), (box, value) -> configSpec.set(value));
+          ^
+    required: int,int,int,Component,Font,boolean,OnValueChange
+    found:    int,int,int,int,MutableComponent,Font,Boolean,(box,value[...]alue)
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DisclaimerScreen.java:39: error: constructor Checkbox in class Checkbox cannot be applied to given types;
+          readCheckbox = new Checkbox((width - readTextWidth) / 2, y + totalHeight - 50, readTextWidth, 20, readCheckboxText, this.font, !GeneralConfig.DISCLAIMER_SHOW.get(), Checkbox.OnValueChange.NOP);
+                         ^
+    required: int,int,int,Component,Font,boolean,OnValueChange
+    found:    int,int,int,int,MutableComponent,Font,boolean,OnValueChange
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:63: error: no suitable method found for renderToBuffer(PoseStack,VertexConsumer,int,int,float,float,float,float)
+                  this.elytraModel.renderToBuffer(poseStack, vertexconsumer, packedLightIn, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+                                  ^
+      method Model.renderToBuffer(PoseStack,VertexConsumer,int,int) is not applicable
+        (actual and formal argument lists differ in length)
+      method AgeableListModel.renderToBuffer(PoseStack,VertexConsumer,int,int,int) is not applicable
+        (actual and formal argument lists differ in length)
+  Note: Recompile with -Xlint:deprecation for details.
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:47: error: incompatible types: possible lossy conversion from double to float
+                  viewStack.translate(pPosX, pPosY, 1050.0D);
+                                                    ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:229: error: incompatible types: possible lossy conversion from double to float
+          viewStack.translate(pPosX, pPosY, 1050.0D);
+                              ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:306: error: incompatible types: possible lossy conversion from double to float
+          viewStack.translate(posX + scale * 0.5, posY + scale * 2, z);
+                                   ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/ModelInfoCapability.java:9: error: ModelInfoCapability is not abstract and does not override abstract method deserializeNBT(Provider,CompoundTag) in INBTSerializable
+  public class ModelInfoCapability implements INBTSerializable<CompoundTag> {
+         ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/AuthModelsCapability.java:12: error: AuthModelsCapability is not abstract and does not override abstract method deserializeNBT(Provider,ListTag) in INBTSerializable
+  public class AuthModelsCapability implements INBTSerializable<ListTag> {
+         ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/StarModelsCapability.java:12: error: StarModelsCapability is not abstract and does not override abstract method deserializeNBT(Provider,ListTag) in INBTSerializable
+  public class StarModelsCapability implements INBTSerializable<ListTag> {
+         ^
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/animation/condition/ConditionalSwing.java:31: error: cannot find symbol
+              TagKey<Item> tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(substring));
+                                                  ^
+    symbol:   variable Registries
+    location: class ConditionalSwing
+  Note: Recompile with -Xlint:unchecked for details.
+  Note: Some input files use or override a deprecated API.
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+  Note: Some input files use unchecked or unsafe operations.
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:46: error: cannot find symbol
+                      if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
+                                ^
+    symbol:   method isElytraLoaded()
+    location: variable player of type AbstractClientPlayer
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:46: error: cannot find symbol
+                      if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
+                                                           ^
+    symbol:   method getElytraTextureLocation()
+    location: variable player of type AbstractClientPlayer
+  /home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:47: error: cannot find symbol
+                          texture = player.getElytraTextureLocation();
+                                          ^
+    symbol:   method getElytraTextureLocation()
+    location: variable player of type AbstractClientPlayer
+  15 errors
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
@@ -125,57 +237,84 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compile
 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
-	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
-	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
-	at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
-	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
-	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
-	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
-	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
-	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
-	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:46)
-	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
-	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
-	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
-	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
-	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
-	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
-	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
 Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/RenderFirstPlayerBackground.java:86: error: illegal start of expression
-                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
-                                                                                                         ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/ReplacePlayerHandRenderEvent.java:68: error: illegal start of expression
-                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
-                                                                                                         ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:53: error: illegal start of expression
-            if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, this.animatable, ModelIdUtil.getModelIdFromMainId(this.animatable.getMainModel())))).isCanceled() {
-                                                                                                                                                                 ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/RenderFirstPlayerBackground.java:86: error: ';' expected
-                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
-                                                                                                                      ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/event/ReplacePlayerHandRenderEvent.java:68: error: ';' expected
-                if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, customPlayer, modelId))).isCanceled() {
-                                                                                                                      ^
-/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/CustomPlayerRenderer.java:53: error: ';' expected
-            if (NeoForge.EVENT_BUS.post(new SpecialPlayerRenderEvent(player, this.animatable, ModelIdUtil.getModelIdFromMainId(this.animatable.getMainModel())))).isCanceled() {
-                                                                                                                                                                              ^
-6 errors
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/animation/AnimationRegister.java:266: error: method getUseDuration in class ItemStack cannot be applied to given types;
+            return useItem.getUseDuration();
+                          ^
+  required: LivingEntity
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:62: error: method getArmorFoilBuffer in class ItemRenderer cannot be applied to given types;
+                VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(bufferIn, RenderType.armorCutoutNoCull(texture), false, stack.hasFoil());
+                                                            ^
+  required: MultiBufferSource,RenderType,boolean
+  found:    MultiBufferSource,RenderType,boolean,boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/button/ConfigCheckBox.java:13: error: constructor Checkbox in class Checkbox cannot be applied to given types;
+        super(pX, pY, 400, 20, Component.translatable("gui.yes_steve_model.config." + key), Minecraft.getInstance().font, configSpec.get(), (box, value) -> configSpec.set(value));
+        ^
+  required: int,int,int,Component,Font,boolean,OnValueChange
+  found:    int,int,int,int,MutableComponent,Font,Boolean,(box,value[...]alue)
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/gui/DisclaimerScreen.java:39: error: constructor Checkbox in class Checkbox cannot be applied to given types;
+        readCheckbox = new Checkbox((width - readTextWidth) / 2, y + totalHeight - 50, readTextWidth, 20, readCheckboxText, this.font, !GeneralConfig.DISCLAIMER_SHOW.get(), Checkbox.OnValueChange.NOP);
+                       ^
+  required: int,int,int,Component,Font,boolean,OnValueChange
+  found:    int,int,int,int,MutableComponent,Font,boolean,OnValueChange
+  reason: actual and formal argument lists differ in length
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:63: error: no suitable method found for renderToBuffer(PoseStack,VertexConsumer,int,int,float,float,float,float)
+                this.elytraModel.renderToBuffer(poseStack, vertexconsumer, packedLightIn, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+                                ^
+    method Model.renderToBuffer(PoseStack,VertexConsumer,int,int) is not applicable
+      (actual and formal argument lists differ in length)
+    method AgeableListModel.renderToBuffer(PoseStack,VertexConsumer,int,int,int) is not applicable
+      (actual and formal argument lists differ in length)
+Note: Recompile with -Xlint:deprecation for details.
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:47: error: incompatible types: possible lossy conversion from double to float
+                viewStack.translate(pPosX, pPosY, 1050.0D);
+                                                  ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:229: error: incompatible types: possible lossy conversion from double to float
+        viewStack.translate(pPosX, pPosY, 1050.0D);
+                            ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/util/RenderUtil.java:306: error: incompatible types: possible lossy conversion from double to float
+        viewStack.translate(posX + scale * 0.5, posY + scale * 2, z);
+                                 ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/ModelInfoCapability.java:9: error: ModelInfoCapability is not abstract and does not override abstract method deserializeNBT(Provider,CompoundTag) in INBTSerializable
+public class ModelInfoCapability implements INBTSerializable<CompoundTag> {
+       ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/AuthModelsCapability.java:12: error: AuthModelsCapability is not abstract and does not override abstract method deserializeNBT(Provider,ListTag) in INBTSerializable
+public class AuthModelsCapability implements INBTSerializable<ListTag> {
+       ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/capability/StarModelsCapability.java:12: error: StarModelsCapability is not abstract and does not override abstract method deserializeNBT(Provider,ListTag) in INBTSerializable
+public class StarModelsCapability implements INBTSerializable<ListTag> {
+       ^
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/animation/condition/ConditionalSwing.java:31: error: cannot find symbol
+            TagKey<Item> tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(substring));
+                                                ^
+  symbol:   variable Registries
+  location: class ConditionalSwing
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use or override a deprecated API.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+Note: Some input files use unchecked or unsafe operations.
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:46: error: cannot find symbol
+                    if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
+                              ^
+  symbol:   method isElytraLoaded()
+  location: variable player of type AbstractClientPlayer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:46: error: cannot find symbol
+                    if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
+                                                         ^
+  symbol:   method getElytraTextureLocation()
+  location: variable player of type AbstractClientPlayer
+/home/runner/work/drunk3/drunk3/src/main/java/com/elfmcys/yesstevemodel/client/renderer/layer/CustomPlayerElytraLayer.java:47: error: cannot find symbol
+                        texture = player.getElytraTextureLocation();
+                                        ^
+  symbol:   method getElytraTextureLocation()
+  location: variable player of type AbstractClientPlayer
+15 errors
 	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:89)
 	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:50)
 	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.delegateAndHandleErrors(NormalizingJavaCompiler.java:98)
@@ -324,39 +463,10 @@ Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Com
 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
-	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
-	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
-	at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
-	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
-	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
-	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
-	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
-	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
-	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:46)
-	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
-	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
-	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
-	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
-	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
-	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
-	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
 
 
-BUILD FAILED in 24s
+BUILD FAILED in 26s
 28 actionable tasks: 7 executed, 21 up-to-date
 BUILD_FAILED
